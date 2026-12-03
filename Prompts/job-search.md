@@ -1,7 +1,8 @@
 # Execução do Jornal de Vagas
 
 Execute a busca completa e envie o email ao próprio candidato, sem intervenção
-entre etapas. Não acrescente regras, políticas de recuperação ou filtros.
+entre etapas. Use somente as regras e a política de retry HTTP 503 aprovadas
+neste documento; não acrescente outras políticas de recuperação ou filtros.
 
 ## Preparação e perfil
 
@@ -24,8 +25,10 @@ Use ferramentas do Playwright MCP para consultar portais, pesquisar, filtrar e
 ler detalhes. Não substitua por APIs de vagas, HTTP direto, outro navegador,
 buscadores ou snippets. Consulte os schemas atuais antes de invocar ferramentas.
 
-As ferramentas podem estar carregadas por .codex/config.toml. Se não estiverem,
-a ponte disponível no repositório invoca o mesmo servidor pelo protocolo MCP:
+A execução agendada deve usar a ponte do repositório para todas as interações
+com o navegador, mesmo quando as ferramentas MCP nativas estiverem disponíveis.
+A ponte invoca o mesmo servidor Playwright MCP e aplica o retry nas aberturas
+de URLs. Mantenha navegação, filtros e leitura na mesma sessão da ponte:
 
 1. Execute `npm run mcp` em sessão de terminal mantida aberta. No sandbox deste
    ambiente, inicie esse processo com exec_command usando
@@ -41,6 +44,33 @@ a ponte disponível no repositório invoca o mesmo servidor pelo protocolo MCP:
    a mesma conexão MCP e preservam a página entre interações.
 
 Em ambiente sem dependências, use `npm ci --cache /tmp/jornal-npm-cache`.
+
+## Retry HTTP 503
+
+Abra e reabra URLs de listagens e detalhes com browser_navigate pela ponte.
+Essa operação usa navigateWithRetry, também utilizado pelo mapeador de portais.
+Ao criar uma aba, use browser_tabs sem URL e depois browser_navigate. Para abrir
+os detalhes, obtenha a URL do link observado e use browser_navigate. Os demais
+campos, filtros e botões continuam sendo operados pelas ferramentas da ponte.
+
+Para cada navegação, a ponte consulta o status HTTP do documento principal:
+
+1. Faz a tentativa inicial.
+2. Somente se o status for 503, aguarda 15 segundos e repete a mesma URL.
+3. Repete no máximo mais uma vez: três tentativas no total e até 30 segundos
+   de espera, além do tempo de requisição.
+4. Assim que a resposta deixar de ser 503, encerra as repetições.
+5. Após três respostas 503, retorna isError=true. Registre failed na cobertura
+   e continue nas demais empresas; informe a falha no email como já previsto.
+
+Não reinicie o navegador, altere o proxy, limpe dados ou reinicie imediatamente
+a sequência ao esgotar as três tentativas. A política é exclusiva do documento
+principal: não repete recursos secundários, outros códigos HTTP ou falhas no
+transporte MCP. Não deduza o código HTTP apenas pelo texto da página.
+
+O resultado da ponte inclui structuredContent.navigation com status, attempts,
+attemptLog (status e duração de cada tentativa) e elapsedMs. O mapeador encerra
+antes de gravar o inventário quando o 503 persistir, preservando o mapa anterior.
 
 ## Consulta e mapeamento
 
@@ -64,8 +94,9 @@ Para cada empresa:
    acessível ou uma lista ainda carregando não comprovam zero vagas.
 
 Se um portal falhar, registre failed e motivo observado, continue nas demais e
-envie o relatório com aviso. Não solicite intervenção durante a busca. Não
-acrescente retentativas, fontes alternativas ou contornos de bloqueio.
+envie o relatório com aviso. Não solicite intervenção durante a busca. Use apenas
+o retry HTTP 503 definido acima; não acrescente outras retentativas, fontes
+alternativas ou contornos de bloqueio.
 
 ## Seleção e avaliação
 

@@ -15,8 +15,9 @@ O Chromium precisa de escrita no banco NSS para ler corretamente os certificados
 do proxy; o processo MCP deve receber a permissão descrita abaixo, sem desativar
 a verificação HTTPS.
 
-O código de avaliação, seleção, HTML e histórico está implementado, com 19 testes
-Python aprovados. O teste de integração MCP passou em portal fictício local.
+O código de avaliação, seleção, HTML e histórico inclui 19 testes Python e a
+política de retry HTTP 503 possui sete testes unitários JavaScript. Há também
+integração MCP com portal fictício e respostas HTTP controladas.
 Na CWI, a aba Desenvolvimento foi interagida e cinco páginas de detalhes foram
 lidas. O inventário inicial abriu os 39 portais: 28 apresentaram controles;
 11 não apresentaram listagem utilizável. Mapas não validados continuam sinalizados
@@ -31,8 +32,8 @@ Não se concluiu ausência de vagas nas empresas.
 O email de 03/12/2026 foi enviado pelo Gmail com 0 vagas e aviso das 39 falhas,
 com confirmação `1a23c6931e74880c`. O histórico foi gravado após a confirmação e
 permanece vazio porque nenhuma vaga foi incluída. A falha de consulta permanece
-distinta do sucesso de envio. Não foram acrescentadas retentativas ou fontes
-alternativas.
+distinta do sucesso de envio. Essa validação ocorreu antes da inclusão da
+política de retry HTTP 503 descrita abaixo.
 
 A preservação do arquivo foi observada no disparo da tarefa neste ambiente;
 uma recriação da VM não foi simulada. O histórico continua exclusivamente local.
@@ -63,7 +64,7 @@ usa frações exatas para não arredondar o corte; apresentação com duas casas
 
 Um portal com falha não interrompe os demais. O email identifica empresas e
 motivos e sinaliza consulta incompleta. Sem novas vagas, envia 0 vagas.
-Nenhum outro tratamento de casos especiais foi acrescentado.
+A única política de retry é a do HTTP 503 do documento principal, descrita abaixo.
 
 ## Dependências e MCP
 
@@ -74,8 +75,9 @@ Requer Python 3.11+, Node compatível com as versões fixadas no package-lock,
 npm ci --cache /tmp/jornal-npm-cache
 ```
 
-`.codex/config.toml` registra o MCP para o workspace. Se a sessão não carregar
-esse servidor, a ponte incluída usa o SDK MCP para chamar o mesmo servidor:
+`.codex/config.toml` registra o MCP para o workspace. Na automação, use a ponte
+incluída para todas as interações: ela chama o mesmo servidor pelo SDK MCP e
+aplica o retry em browser_navigate. Com o servidor do projeto em execução:
 
 ```sh
 npm run mcp
@@ -107,6 +109,30 @@ Consulte `tools` para os schemas da versão instalada. O MCP pode retornar
 snapshots em arquivos dentro de `/tmp/jornal-playwright-output`; leia o caminho
 retornado. O navegador usa o proxy herdado do ambiente, sem desativar TLS.
 Os diretórios temporários ficam em /tmp. A porta MCP HTTP 8931 é local.
+
+## Retry HTTP 503
+
+`navigateWithRetry(client, url)` abre a página pelo MCP e consulta o status do
+documento principal. Em HTTP 503, aguarda 15 segundos e abre novamente a mesma
+URL, incluindo parâmetros. Há no máximo três tentativas: uma inicial e duas
+repetições. Isso acrescenta até 30 segundos de espera por navegação, além das
+requisições. Browser, proxy e contexto são mantidos.
+
+O helper é usado pela ponte em browser_navigate e pelo mapeador de portais.
+Use browser_navigate para abrir listagens e detalhes. Para abas novas, crie a
+aba sem URL e depois navegue pela ponte; operar um link diretamente por outra
+ferramenta não passa pelo helper.
+
+Ao receber um status diferente de 503, o helper encerra as repetições. Não há
+retry para recursos secundários ou falhas de transporte MCP. Depois de três
+respostas 503, o resultado sinaliza isError=true, e a execução segue com o
+tratamento de falha de consulta já aprovado. O mapeador não sobrescreve o mapa
+anterior nesse caso.
+
+O retorno é `{result, status, attempts}`. O resultado MCP contém metadados em
+`structuredContent.navigation`: status final, quantidade de tentativas, status e
+duração de cada tentativa e tempo total. Esses dados não criam checkpoints ou
+alteram o histórico de envios.
 
 ## Mapeamento dos portais
 
@@ -166,8 +192,13 @@ npm run test:mcp
 
 Os testes Python cobrem fórmula, escala, redistribuição, corte bruto, janela,
 ausência de data, senioridade, modalidade, estágio, histórico, HTML e falhas.
-O teste MCP usa portal fictício local na porta 8934; não inclui vagas fictícias
-no histórico e não envia email. Não substitui a consulta aos portais reais.
+`npm test` também executa os testes unitários de retry: recuperação, limite,
+espera de 15 segundos, preservação da URL e ausência de retry em outros erros.
+Os testes substituem a espera real para verificar a política sem atrasar a suíte.
+O teste MCP usa um portal fictício local na porta 8934, incluindo respostas
+503→503→200, 503 persistente, 403 e falha 503 de recurso secundário. Também
+confere os metadados pela ponte CLI. Não inclui vagas fictícias no histórico nem
+envia email, e não substitui a consulta aos portais reais.
 
 ## Agenda e operação
 

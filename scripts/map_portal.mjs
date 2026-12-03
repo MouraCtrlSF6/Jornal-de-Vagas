@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { inspectControls, evaluationResult } from './portal_controls.mjs';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { navigateWithRetry } from './navigation_retry.mjs';
 
 const root = new URL('../', import.meta.url);
 const companies = JSON.parse(await readFile(new URL('empresas.json', root), 'utf8'));
@@ -14,7 +15,7 @@ if (![company.website, company.careers, ...company.portals].includes(url)) {
 const client = new Client({ name: 'jornal-portal-map', version: '1.0.0' });
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL('http://127.0.0.1:8931/mcp')));
-  const navigation = await client.callTool({ name: 'browser_navigate', arguments: { url } });
+  const { result: navigation } = await navigateWithRetry(client, url);
   if (navigation.isError) throw new Error(JSON.stringify(navigation));
   const result = await client.callTool({
     name: 'browser_evaluate',

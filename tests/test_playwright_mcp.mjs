@@ -1,11 +1,27 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { inspectControls, evaluationResult } from '../scripts/portal_controls.mjs';
+import { navigateWithRetry } from '../scripts/navigation_retry.mjs';
 
+const hits = new Map();
 const server = createServer(async (request, response) => {
+  hits.set(request.url, (hits.get(request.url) || 0) + 1);
+  const path = new URL(request.url, 'http://127.0.0.1').pathname;
+  if (path.startsWith('/retry-')) {
+    const status = path === '/retry-persistent' || path === '/retry-broken-image'
+      || (path === '/retry-transient' && hits.get(request.url) <= 2) ? 503
+      : path === '/retry-forbidden' ? 403 : 200;
+    response.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    response.end(status !== 200 ? 'upstream connect error'
+      : path === '/retry-resource-page' ? '<html><body>Página válida<img src="/retry-broken-image"></body></html>'
+      : await readFile(new URL('./fixtures/careers.html', import.meta.url)));
+    return;
+  }
   if (!['/careers.html', '/details.html'].includes(request.url)) {
     response.writeHead(404).end(); return;
   }
@@ -36,6 +52,42 @@ try {
   assert.ok(description.includes('Angular profissional e TypeScript.'));
   assert.ok(description.includes('Desenvolver interfaces web.'));
   process.stdout.write('Playwright MCP: inventário, busca, filtros, botão e leitura dos detalhes aprovados em portal fictício local.\n');
+
+  for (const scenario of [
+    { path: '/retry-transient?scope=remote', statuses: [503, 503, 200], failed: false },
+    { path: '/retry-persistent', statuses: [503, 503, 503], failed: true },
+    { path: '/retry-forbidden', statuses: [403], failed: false },
+    { path: '/retry-resource-page', statuses: [200], failed: false },
+  ]) {
+    const waits = [];
+    const output = await navigateWithRetry(client, 'http://127.0.0.1:8934' + scenario.path,
+      { wait: async ms => waits.push(ms) });
+    assert.equal(output.status, scenario.statuses.at(-1));
+    assert.equal(output.attempts, scenario.statuses.length);
+    assert.equal(Boolean(output.result.isError), scenario.failed);
+    assert.deepEqual(output.result.structuredContent.navigation.attemptLog.map(a => a.status), scenario.statuses);
+    assert.deepEqual(waits, Array(scenario.statuses.length - 1).fill(15_000));
+    assert.equal(hits.get(scenario.path), scenario.statuses.length);
+  }
+  assert.ok(hits.get('/retry-broken-image') >= 1, 'O recurso secundário deve realmente retornar 503');
+  process.stdout.write('Retry MCP: recuperação 503→503→200, limite de 3 tentativas, 403 sem retry e recurso 503 com documento 200 aprovados.\n');
+
+  const bridge = await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [fileURLToPath(new URL('../scripts/playwright_mcp.mjs', import.meta.url)), 'session'],
+      { cwd: fileURLToPath(new URL('../', import.meta.url)), stdio: ['pipe', 'pipe', 'pipe'] });
+    let stdout = '', stderr = '';
+    child.stdout.on('data', chunk => { stdout += chunk; });
+    child.stderr.on('data', chunk => { stderr += chunk; });
+    child.on('error', reject);
+    child.on('close', code => resolve({ code, stdout, stderr }));
+    child.stdin.end(JSON.stringify({ name: 'browser_navigate', arguments: { url: 'http://127.0.0.1:8934/retry-bridge-ok' } }) + '\n');
+  });
+  assert.equal(bridge.code, 0, bridge.stderr);
+  const result = JSON.parse(bridge.stdout.trim().split('\n').at(-1));
+  assert.equal(result.structuredContent.navigation.status, 200);
+  assert.equal(result.structuredContent.navigation.attempts, 1);
+  assert.equal(hits.get('/retry-bridge-ok'), 1);
+  process.stdout.write('Ponte CLI: browser_navigate retorna os metadados da política de retry.\n');
 } finally {
   await client.close();
   server.close();
