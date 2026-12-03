@@ -2818,7 +2818,8 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "input",
@@ -2830,7 +2831,14 @@
             "placeholder": "Buscar por cargo ou área...",
             "href": null,
             "options": null,
-            "selector": null
+            "selector": "input[placeholder=Buscar\\ por\\ cargo\\ ou\\ área\\.\\.\\.]",
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           },
           {
             "tag": "select",
@@ -2863,7 +2871,14 @@
                 "label": "Filial (Rio de Janeiro/RJ)"
               }
             ],
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           },
           {
             "tag": "button",
@@ -2875,7 +2890,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": "button[aria-label=Buscar]",
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           },
           {
             "tag": "button",
@@ -2887,7 +2909,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           },
           {
             "tag": "button",
@@ -2899,7 +2928,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           },
           {
             "tag": "button",
@@ -2911,7 +2947,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           },
           {
             "tag": "button",
@@ -2923,7 +2966,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           },
           {
             "tag": "button",
@@ -2935,7 +2985,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           },
           {
             "tag": "button",
@@ -2947,7 +3004,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           },
           {
             "tag": "button",
@@ -2959,19 +3023,32 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "section",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": "Venha fazer parte do nosso time"
+            }
           }
         ],
-        "observed_at": "2026-12-03T14:44:22.850Z",
+        "observed_at": "2026-12-03T17:29:08Z",
         "roles": {
           "search": [
-            "input[placeholder=\"Buscar por cargo ou área...\"]"
+            "input[placeholder=\"Buscar por cargo ou área...\"]",
+            "button[aria-label=\"Buscar\"]"
           ],
           "filters": [
             "select"
           ],
           "details": [],
           "pagination": []
+        },
+        "selector_review": {
+          "status": "validated",
+          "observed_at": "2026-12-03T17:29:08Z",
+          "note": "Campo e botão de busca observados e acionados. Botão de ícone identificado pelo aria-label Buscar."
         }
       }
     ]
@@ -6728,7 +6805,7 @@
     ]
   },
   "v4": {
-    "status": "listing_not_rendered",
+    "status": "observed_requires_review",
     "portals": [
       {
         "requested_url": "https://v4company.inhire.app/matriz/vagas",
@@ -6741,6 +6818,278 @@
           "filters": [],
           "details": [],
           "pagination": []
+        }
+      },
+      {
+        "requested_url": "https://v4company.inhire.app/vagas",
+        "url": "https://v4company.inhire.app/vagas",
+        "title": "V4 Company",
+        "controls": [
+          {
+            "tag": "button",
+            "role": null,
+            "type": "button",
+            "id": null,
+            "name": null,
+            "label": "About the company",
+            "placeholder": null,
+            "href": null,
+            "options": null,
+            "selector": null,
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Jobs",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas",
+            "options": null,
+            "selector": null,
+            "context": null
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "type": "button",
+            "id": null,
+            "name": null,
+            "label": "Jobs",
+            "placeholder": null,
+            "href": null,
+            "options": null,
+            "selector": null,
+            "context": null
+          },
+          {
+            "tag": "select",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "English\nPortuguês [PT]\nPortuguês [BR]\nEspañol",
+            "placeholder": null,
+            "href": null,
+            "options": [
+              {
+                "value": "en",
+                "label": "English"
+              },
+              {
+                "value": "pt-PT",
+                "label": "Português [PT]"
+              },
+              {
+                "value": "pt-BR",
+                "label": "Português [BR]"
+              },
+              {
+                "value": "es",
+                "label": "Español"
+              }
+            ],
+            "selector": null,
+            "context": null
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "type": "button",
+            "id": null,
+            "name": null,
+            "label": "See the jobs",
+            "placeholder": null,
+            "href": null,
+            "options": null,
+            "selector": null,
+            "context": null
+          },
+          {
+            "tag": "input",
+            "role": null,
+            "type": "text",
+            "id": "name",
+            "name": "name",
+            "label": "",
+            "placeholder": "Search by job name",
+            "href": null,
+            "options": null,
+            "selector": "#name",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Account Manager (Gestor de Contas de Marketing) - Júnior| V4 RPZ & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/ca349435-dc8c-4232-bce8-a1f2eedeefa1/account-manager-gestor-de-contas-de-marketing-junioror-v4-rpz-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/ca349435-dc8c-4232-bce8-a1f2eedeefa1\\/account-manager-gestor-de-contas-de-marketing-junioror-v4-rpz-and-co]",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Account Manager - Júnior | V4 Kuerten Ávila & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/b45cc885-d98d-4fd2-884c-a7d80d3a56e7/account-manager-junior-or-v4-kuerten-avila-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/b45cc885-d98d-4fd2-884c-a7d80d3a56e7\\/account-manager-junior-or-v4-kuerten-avila-and-co]",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Account Manager - Pleno | V4 Lisboa Vieira & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/05b05713-8df3-4168-b95d-0e783d176c04/account-manager-pleno-or-v4-lisboa-vieira-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/05b05713-8df3-4168-b95d-0e783d176c04\\/account-manager-pleno-or-v4-lisboa-vieira-and-co]",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Analista Financeiro - Pleno | V4 Torque & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/685c0550-57be-4c4d-9d6b-dda19cfcdd6c/analista-financeiro-pleno-or-v4-torque-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/685c0550-57be-4c4d-9d6b-dda19cfcdd6c\\/analista-financeiro-pleno-or-v4-torque-and-co]",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Analista de Martech - Pleno | V4 Silva Anchieta & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/26b55b78-74b0-4461-a963-5e631f6d7c36/analista-de-martech-pleno-or-v4-silva-anchieta-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/26b55b78-74b0-4461-a963-5e631f6d7c36\\/analista-de-martech-pleno-or-v4-silva-anchieta-and-co]",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Analista de Planejamento e Growth - Pleno | V4 Campelo AM & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/71da02c2-f00a-4b50-9027-cb9e44141765/analista-de-planejamento-e-growth-pleno-or-v4-campelo-am-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/71da02c2-f00a-4b50-9027-cb9e44141765\\/analista-de-planejamento-e-growth-pleno-or-v4-campelo-am-and-co]",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Analista de Recursos Humanos - Júnior | V4 J Silva Macena & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/a75cd483-497e-4a7e-8d8e-64d0461250ab/analista-de-recursos-humanos-junior-or-v4-j-silva-macena-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/a75cd483-497e-4a7e-8d8e-64d0461250ab\\/analista-de-recursos-humanos-junior-or-v4-j-silva-macena-and-co]",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Analista de Recursos Humanos - Júnior | V4 Lima Soares & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/3a21f619-da1a-42f4-a12c-813c7520683d/analista-de-recursos-humanos-junior-or-v4-lima-soares-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/3a21f619-da1a-42f4-a12c-813c7520683d\\/analista-de-recursos-humanos-junior-or-v4-lima-soares-and-co]",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "BDR/SDR - Júnior | V4 Dcastel & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/0bd93ea2-257c-49a7-be6d-ee6b48f80808/bdrsdr-junior-or-v4-dcastel-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/0bd93ea2-257c-49a7-be6d-ee6b48f80808\\/bdrsdr-junior-or-v4-dcastel-and-co]",
+            "context": null
+          },
+          {
+            "tag": "a",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "BDR/SDR - Júnior |V4 Reis Andrade & Co.",
+            "placeholder": null,
+            "href": "https://v4company.inhire.app/vagas/d4e2224b-982b-4283-a36a-50e70d91e835/bdrsdr-junior-orv4-reis-andrade-and-co",
+            "options": null,
+            "selector": "a[href=\\/vagas\\/d4e2224b-982b-4283-a36a-50e70d91e835\\/bdrsdr-junior-orv4-reis-andrade-and-co]",
+            "context": null
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Abrir recursos assistivos.",
+            "placeholder": null,
+            "href": null,
+            "options": null,
+            "selector": "button[aria-label=Abrir\\ recursos\\ assistivos\\.]",
+            "context": null
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "type": null,
+            "id": null,
+            "name": null,
+            "label": "Abrir tradutor de língua de sinais.",
+            "placeholder": null,
+            "href": null,
+            "options": null,
+            "selector": "button[aria-label=Abrir\\ tradutor\\ de\\ língua\\ de\\ sinais\\.]",
+            "context": null
+          }
+        ],
+        "observed_at": "2026-12-03T17:29:08Z",
+        "roles": {
+          "search": [
+            "#name"
+          ],
+          "filters": [],
+          "details": [],
+          "pagination": []
+        },
+        "selector_review": {
+          "status": "validated",
+          "observed_at": "2026-12-03T17:29:08Z",
+          "note": "Campo #name observado e preenchido com validação do alvo; não presumir presença em futuras aberturas."
         }
       }
     ]
@@ -10350,9 +10699,10 @@
             "name": null,
             "label": "Skip to main content",
             "placeholder": null,
-            "href": "https://www.amazon.jobs/en/#main-1796309121",
+            "href": "https://www.amazon.jobs/en/#main-1796318892",
             "options": null,
-            "selector": "#skip-to-main-content-link"
+            "selector": "#skip-to-main-content-link",
+            "context": null
           },
           {
             "tag": "a",
@@ -10364,7 +10714,8 @@
             "placeholder": null,
             "href": "javascript:void(0)",
             "options": null,
-            "selector": null
+            "selector": "a[aria-label=menu]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10376,7 +10727,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/en",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10388,19 +10740,21 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/en/#",
             "options": null,
-            "selector": "#dropdownMenuLink"
+            "selector": "#dropdownMenuLink",
+            "context": null
           },
           {
             "tag": "a",
             "role": null,
             "type": null,
-            "id": "main-1796309121",
+            "id": "main-1796318892",
             "name": null,
             "label": "",
             "placeholder": null,
             "href": "",
             "options": null,
-            "selector": "#main-1796309121"
+            "selector": "#main-1796318892",
+            "context": null
           },
           {
             "tag": "input",
@@ -10412,7 +10766,14 @@
             "placeholder": "Search for jobs by title or keyword",
             "href": null,
             "options": null,
-            "selector": "#search_typeahead-homepage"
+            "selector": "#search_typeahead-homepage",
+            "context": {
+              "tag": "form",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": null
+            }
           },
           {
             "tag": "button",
@@ -10424,7 +10785,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "form",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": null
+            }
           },
           {
             "tag": "input",
@@ -10436,7 +10804,14 @@
             "placeholder": "Location",
             "href": null,
             "options": null,
-            "selector": "#location-typeahead-homepage"
+            "selector": "#location-typeahead-homepage",
+            "context": {
+              "tag": "form",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": null
+            }
           },
           {
             "tag": "button",
@@ -10448,7 +10823,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": {
+              "tag": "form",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": null
+            }
           },
           {
             "tag": "button",
@@ -10460,7 +10842,14 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": "#search-button"
+            "selector": "#search-button",
+            "context": {
+              "tag": "form",
+              "id": null,
+              "role": null,
+              "label": null,
+              "heading": null
+            }
           },
           {
             "tag": "a",
@@ -10472,7 +10861,8 @@
             "placeholder": null,
             "href": "https://hiring.amazon.com/job-opportunities/warehouse-jobs?cmpid=ATLTEU1795H10",
             "options": null,
-            "selector": "#homepage-campaign-banner-btn"
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10484,7 +10874,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/career-programs/university",
             "options": null,
-            "selector": null
+            "selector": "a[aria-label=Student\\ opportunities]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10496,7 +10887,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/hourly",
             "options": null,
-            "selector": null
+            "selector": "a[aria-label=Hourly\\ jobs]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10508,7 +10900,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/artificial-intelligence-ai",
             "options": null,
-            "selector": null
+            "selector": "a[aria-label=AI\\ careers]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10520,7 +10913,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/teams",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10532,7 +10926,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/job-categories",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10544,7 +10939,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/locations",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10556,7 +10952,8 @@
             "placeholder": null,
             "href": "javascript:void(0)",
             "options": null,
-            "selector": null
+            "selector": "a[aria-label=Read\\ more\\ about\\ this\\ employee]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10568,7 +10965,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/our-workplace",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10580,7 +10978,8 @@
             "placeholder": null,
             "href": "https://www.facebook.com/InsideAmazon/?Amazon.jobs=footer",
             "options": null,
-            "selector": "#facebook-link-footer"
+            "selector": "#facebook-link-footer",
+            "context": null
           },
           {
             "tag": "a",
@@ -10592,7 +10991,8 @@
             "placeholder": null,
             "href": "https://www.linkedin.com/company/amazon?Amazon.jobs=footer",
             "options": null,
-            "selector": "#linkedin-link-footer"
+            "selector": "#linkedin-link-footer",
+            "context": null
           },
           {
             "tag": "a",
@@ -10604,7 +11004,8 @@
             "placeholder": null,
             "href": "https://www.instagram.com/insideamazon/?Amazon.jobs=footer",
             "options": null,
-            "selector": "#instagram-link-footer"
+            "selector": "#instagram-link-footer",
+            "context": null
           },
           {
             "tag": "a",
@@ -10616,7 +11017,8 @@
             "placeholder": null,
             "href": "https://twitter.com/amazonnews?Amazon.jobs=footer",
             "options": null,
-            "selector": "#twitter-link-footer"
+            "selector": "#twitter-link-footer",
+            "context": null
           },
           {
             "tag": "a",
@@ -10628,7 +11030,8 @@
             "placeholder": null,
             "href": "https://apple.co/4mW6qxK",
             "options": null,
-            "selector": "#app-store-link-footer"
+            "selector": "#app-store-link-footer",
+            "context": null
           },
           {
             "tag": "a",
@@ -10640,7 +11043,8 @@
             "placeholder": null,
             "href": "https://bit.ly/46JGIYu",
             "options": null,
-            "selector": "#google-play-link-footer"
+            "selector": "#google-play-link-footer",
+            "context": null
           },
           {
             "tag": "a",
@@ -10652,7 +11056,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/job-categories",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10664,7 +11069,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/teams",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10676,7 +11082,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/locations",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10688,7 +11095,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/career-programs/military",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/content\\/en\\/career-programs\\/military]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10700,7 +11108,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/hourly",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10712,7 +11121,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/our-workplace",
             "options": null,
-            "selector": null
+            "selector": null,
+            "context": null
           },
           {
             "tag": "a",
@@ -10724,7 +11134,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/benefits",
             "options": null,
-            "selector": "#benefits"
+            "selector": "#benefits",
+            "context": null
           },
           {
             "tag": "a",
@@ -10736,7 +11147,8 @@
             "placeholder": null,
             "href": "https://email.aboutamazon.com/l/637851/2020-10-29/pd87g?utm_campaign=newslettersubscribers&utm_content=amazonnewssignup&utm_medium=amazonjobs&utm_source=footer",
             "options": null,
-            "selector": null
+            "selector": "a[href=https\\:\\/\\/email\\.aboutamazon\\.com\\/l\\/637851\\/2020-10-29\\/pd87g\\?utm_campaign\\=newslettersubscribers\\&utm_content\\=amazonnewssignup\\&utm_medium\\=amazonjobs\\&utm_source\\=footer]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10748,7 +11160,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/our-workplace/inclusive-experiences",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/content\\/en\\/our-workplace\\/inclusive-experiences]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10760,7 +11173,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/our-workplace/leadership-principles",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/content\\/en\\/our-workplace\\/leadership-principles]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10772,7 +11186,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/faq",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/content\\/en\\/faq]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10784,7 +11199,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/how-we-hire#onlineapp",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/content\\/en\\/how-we-hire\\#onlineapp]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10796,7 +11212,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/applicant/check_application_status",
             "options": null,
-            "selector": null
+            "selector": "a[href=https\\:\\/\\/www\\.amazon\\.jobs\\/applicant\\/check_application_status]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10808,7 +11225,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/how-we-hire/accommodations",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/content\\/en\\/how-we-hire\\/accommodations]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10820,7 +11238,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/content/en/legal-disclosures-and-notices",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/content\\/en\\/legal-disclosures-and-notices]",
+            "context": null
           },
           {
             "tag": "button",
@@ -10832,7 +11251,8 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": "#languagesComboBox"
+            "selector": "#languagesComboBox",
+            "context": null
           },
           {
             "tag": "a",
@@ -10844,7 +11264,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/en/privacy_page",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/en\\/privacy_page]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10856,7 +11277,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/en/impressum",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/en\\/impressum]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10868,7 +11290,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/cookies",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/cookies]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10880,7 +11303,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/privacy_page?region_id=region_us&notice_id=us-cookies-notice-english",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/privacy_page\\?region_id\\=region_us\\&notice_id\\=us-cookies-notice-english]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10892,7 +11316,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/privacy_page?region_id=region_us&notice_id=us-privacy-english",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/privacy_page\\?region_id\\=region_us\\&notice_id\\=us-privacy-english]",
+            "context": null
           },
           {
             "tag": "a",
@@ -10904,7 +11329,8 @@
             "placeholder": null,
             "href": "https://www.amazon.jobs/privacy_page?region_id=region_california&notice_id=california-privacy-english",
             "options": null,
-            "selector": null
+            "selector": "a[href=\\/privacy_page\\?region_id\\=region_california\\&notice_id\\=california-privacy-english]",
+            "context": null
           },
           {
             "tag": "button",
@@ -10916,7 +11342,8 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": "#btn-accept-cookies"
+            "selector": "#btn-accept-cookies",
+            "context": null
           },
           {
             "tag": "button",
@@ -10928,7 +11355,8 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": "#btn-reject-cookies"
+            "selector": "#btn-reject-cookies",
+            "context": null
           },
           {
             "tag": "button",
@@ -10940,19 +11368,26 @@
             "placeholder": null,
             "href": null,
             "options": null,
-            "selector": "#btn-customize-cookies"
+            "selector": "#btn-customize-cookies",
+            "context": null
           }
         ],
-        "observed_at": "2026-12-03T14:45:26.070Z",
+        "observed_at": "2026-12-03T17:29:08Z",
         "roles": {
           "search": [
-            "#search_typeahead-homepage"
+            "#search_typeahead-homepage",
+            "#search-button"
           ],
           "filters": [
             "#location-typeahead-homepage"
           ],
           "details": [],
           "pagination": []
+        },
+        "selector_review": {
+          "status": "validated",
+          "observed_at": "2026-12-03T17:29:08Z",
+          "note": "Campo preenchido e botão Search jobs acionado pela referência atual do snapshot. URL resultante continha base_query=developer."
         }
       }
     ]
@@ -21174,12 +21609,15 @@
         ],
         "observed_at": "2026-12-03T14:46:23.308Z",
         "roles": {
-          "search": [
-            "input[placeholder=\"Search job title\"]"
-          ],
+          "search": [],
           "filters": [],
           "details": [],
           "pagination": []
+        },
+        "selector_review": {
+          "status": "validated",
+          "observed_at": "2026-12-03T17:29:08Z",
+          "note": "Há dois campos Search job title. O seletor genérico foi recusado por ambiguidade. Os dois campos foram preenchidos usando referências atuais do snapshot, nos contextos Featured remote jobs exclusive on Arc e Find remote jobs around the world. Obter novas referências a cada snapshot; não persistir os refs nem escolher por posição."
         }
       }
     ]

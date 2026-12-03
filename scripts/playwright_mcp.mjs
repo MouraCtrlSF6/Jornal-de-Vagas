@@ -2,6 +2,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { createInterface } from 'node:readline';
 import { navigateWithRetry } from './navigation_retry.mjs';
+import { callWithValidatedTarget } from './target_validation.mjs';
 
 // MCP client bridge for sessions where repo MCP configuration is not loaded yet.
 // Every browser operation still invokes a Playwright MCP tool.
@@ -18,7 +19,7 @@ try {
       const request = JSON.parse(line);
       const response = request.name === 'browser_navigate'
         ? (await navigateWithRetry(client, request.arguments.url)).result
-        : await client.callTool(request);
+        : await callWithValidatedTarget(client, request);
       process.stdout.write(JSON.stringify(response) + '\n');
     }
     result = null;

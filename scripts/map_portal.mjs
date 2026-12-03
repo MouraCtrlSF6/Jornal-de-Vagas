@@ -21,7 +21,7 @@ try {
     name: 'browser_evaluate',
     arguments: { function: inspectControls },
   });
-  const inventory = evaluationResult(result);
+  const inventory = JSON.parse(evaluationResult(result));
   const path = new URL('portal-map.json', root);
   const map = JSON.parse(await readFile(path, 'utf8'));
   const existing = map[company.id]?.portals || [];

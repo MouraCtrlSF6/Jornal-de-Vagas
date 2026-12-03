@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "mcp": "node scripts/start_playwright_mcp.mjs",
-    "test": "python -m unittest discover -s tests -v && node --test tests/test_navigation_retry.mjs",
+    "test": "python -m unittest discover -s tests -v && node --test tests/test_navigation_retry.mjs tests/test_target_validation.mjs",
     "test:mcp": "node tests/test_playwright_mcp.mjs"
   },
   "dependencies": {

@@ -17,7 +17,9 @@ a verificação HTTPS.
 
 O código de avaliação, seleção, HTML e histórico inclui 19 testes Python e a
 política de retry HTTP 503 possui sete testes unitários JavaScript. Há também
-integração MCP com portal fictício e respostas HTTP controladas.
+oito testes unitários de validação de alvo e integração MCP com portal fictício
+e respostas HTTP controladas. A fila de melhorias e as pausas para revisão estão
+em [Docs/implementation-queue.md](Docs/implementation-queue.md).
 Na CWI, a aba Desenvolvimento foi interagida e cinco páginas de detalhes foram
 lidas. O inventário inicial abriu os 39 portais: 28 apresentaram controles;
 11 não apresentaram listagem utilizável. Mapas não validados continuam sinalizados
@@ -109,6 +111,20 @@ Consulte `tools` para os schemas da versão instalada. O MCP pode retornar
 snapshots em arquivos dentro de `/tmp/jornal-playwright-output`; leia o caminho
 retornado. O navegador usa o proxy herdado do ambiente, sem desativar TLS.
 Os diretórios temporários ficam em /tmp. A porta MCP HTTP 8931 é local.
+
+## Seletores de interação
+
+A ponte valida o alvo de browser_click, browser_type e browser_select_option
+antes da ação: a resolução MCP deve ser única e o elemento deve estar visível e
+habilitado. Isso funciona com seletores Playwright e referências do snapshot.
+Alvos ausentes, ambíguos, invisíveis ou desabilitados retornam erro sem executar
+a ação. A sessão permanece aberta para remapear o controle pelo snapshot atual.
+
+O inventário de controles inclui contexto de formulário/seção e um selector CSS
+somente quando é único na página atual. Sem CSS único, use a referência exata do
+snapshot. Não escolha o primeiro campo duplicado por posição. Botões de ícone
+devem ser identificados pelo nome acessível observado. A validação aparece em
+structuredContent.targetValidation e não significa que a busca foi aplicada.
 
 ## Retry HTTP 503
 

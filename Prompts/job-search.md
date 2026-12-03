@@ -45,6 +45,31 @@ de URLs. Mantenha navegação, filtros e leitura na mesma sessão da ponte:
 
 Em ambiente sem dependências, use `npm ci --cache /tmp/jornal-npm-cache`.
 
+## Seletores e alvos de interação
+
+Antes de preencher, clicar ou selecionar, identifique o controle no snapshot
+atual. O mapa anterior é uma referência: não reutilize um ID sem conferir sua
+presença. A ponte valida browser_type, browser_click e browser_select_option
+por browser_evaluate no próprio alvo, exigindo correspondência única, visível
+e habilitada. A validação não preenche, não clica e não repete a operação.
+Use essas ferramentas para as ações; use browser_evaluate para inspeção, sem
+contornar a validação com cliques ou preenchimentos por JavaScript.
+
+Se o alvo estiver ausente ou ambíguo, obtenha novo snapshot/inventário e escolha
+o controle correto pelo contexto observado. Use a referência exata do snapshot
+ou um seletor único. Não resolva duplicidade escolhendo arbitrariamente o
+primeiro elemento ou usando uma posição sem identificar o contexto.
+
+O inventário inclui selector somente quando o CSS corresponde a um único
+elemento na página atual; context informa formulário/seção, rótulo e título
+quando presentes. Sem CSS único, use a referência do snapshot. Para botões de
+ícone, confira o nome acessível/aria-label em vez de presumir texto visível.
+IDs gerados e contagens como Brazil(433) não devem ser tratados como estáveis.
+
+O resultado da ponte inclui structuredContent.targetValidation. ok=true
+confirma a validação do alvo; não comprova aplicação do filtro ou fim do
+carregamento. Se a página mudar depois da validação, o erro da ação é mantido.
+
 ## Retry HTTP 503
 
 Abra e reabra URLs de listagens e detalhes com browser_navigate pela ponte.
