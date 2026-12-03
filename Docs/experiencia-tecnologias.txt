@@ -1,0 +1,837 @@
+EXPERIÊNCIA POR TECNOLOGIA E PRÁTICA - LUCAS MOURA
+Documento preenchível para análise de compatibilidade com vagas
+Preparado em 02/12/2026
+
+COMO PREENCHER
+- Preencha apenas o que souber. Pode usar anos/meses ou períodos de uso.
+- Todos os campos de tempo estão vazios intencionalmente. Datas dos empregos não comprovam tempo contínuo por tecnologia.
+- Separe experiência profissional (sem estágio), estágio e projetos pessoais/estudos.
+- Para ausência de experiência, escreva "não tenho experiência" ou "0".
+- Para duração incerta, escreva "não sei estimar". Campo vazio também não significa zero.
+- Informe aproximações ou faixas como tais (ex.: aproximadamente 2 anos; entre 1 e 2 anos).
+- Se preencher duração e períodos, não some os dois: são formas de descrever a mesma experiência.
+- Não some duas vezes períodos simultâneos da mesma tecnologia; tecnologias diferentes podem ter sido usadas simultaneamente.
+- Atualize a data abaixo ao revisar. Use Observações para corrigir contexto, versões, intensidade de uso e requisitos específicos.
+- Tecnologias e práticas podem se sobrepor (ex.: Firebase/RTDB; testes/Vitest). Isso não cria pontos adicionais para o mesmo requisito de uma vaga.
+- Os contextos abaixo são referências extraídas dos materiais, não respostas suas nem durações confirmadas.
+- Você pode acrescentar ou remover blocos. Não é necessário seguir formatação rígida.
+
+PRIORIDADE DAS INFORMAÇÕES
+Os campos preenchidos por Lucas são a fonte principal por assunto e contexto.
+Os contextos pré-preenchidos não substituem as respostas.
+Campo vazio permite consulta complementar; "não sei estimar" mantém o tempo desconhecido, sem inventar duração.
+Declarações de experiência são tratadas como dados do candidato para a compatibilidade, sem alterar automaticamente currículos.
+Este documento não modifica pesos, corte de 60%, modalidade/localização ou demais preferências.
+Duração desconhecida não comprova incompatibilidade. Uma insuficiência confirmada só exclui quando a vaga a torna requisito obrigatório.
+
+Data da sua última revisão:
+Observações gerais sobre experiência:
+
+FONTES DO MAPEAMENTO
+- Resume/Docs/Resume.pdf
+- Resume/Docs/Currículo.pdf
+- Resume/Docs/Resume_Coders.pdf
+- Job Search/profile.md
+Foram mantidas apenas tecnologias/práticas identificadas nesses materiais. Nenhum serviço específico de AWS/Azure ou framework adicional foi presumido.
+
+
+LINGUAGENS E FORMATOS
+======================================================================
+
+ID: EXP001
+Tecnologia ou prática: JavaScript
+Contexto identificado nas fontes: Competência listada nos currículos.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio: 0
+Tempo em projetos pessoais/estudos: 6 anos
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso na Meta e na Singular em projetos para clientes. Forte uso pessoal.
+
+ID: EXP002
+Tecnologia ou prática: TypeScript
+Contexto identificado nas fontes: Singular e Meta: uso profissional; Órbita Matemática: projeto pessoal.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio: 0
+Tempo em projetos pessoais/estudos: 5 anos
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP003
+Tecnologia ou prática: Java
+Contexto identificado nas fontes: Meta: desenvolvimento e sustentação profissional; versões não informadas.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio: 0
+Tempo em projetos pessoais/estudos: não sei estimar
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Sprint Boot em projetos pessoais
+
+ID: EXP004
+Tecnologia ou prática: C#
+Contexto identificado nas fontes: Singular: backend profissional com .NET Framework.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio: 0
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso de .NET Framework em projetos pessoais, como Wealthy
+
+ID: EXP005
+Tecnologia ou prática: SQL
+Contexto identificado nas fontes: Meta e Singular: consultas, modelagem e operações em bancos relacionais.
+Tempo de experiência profissional: 6 anos
+Tempo de estágio: 0
+Tempo em projetos pessoais/estudos: 0
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso desde o tempo na empresa GVDASA
+
+ID: EXP006
+Tecnologia ou prática: Markdown
+Contexto identificado nas fontes: Singular: editor personalizado integrado à aplicação; formato, não linguagem de programação.
+Tempo de experiência profissional: 6 anos
+Tempo de estágio: 0
+Tempo em projetos pessoais/estudos: não sei estimar
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso frequente no dia a dia
+
+FRONTEND
+======================================================================
+
+ID: EXP007
+Tecnologia ou prática: React
+Contexto identificado nas fontes: Aliases: React.js/ReactJS. Singular: profissional; Órbita Matemática: pessoal.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio: 0
+Tempo em projetos pessoais/estudos: 0
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso na Meta, em projetos para clientes e projetos internos.
+
+ID: EXP008
+Tecnologia ou prática: Next.js
+Contexto identificado nas fontes: Singular: desenvolvimento frontend e proxy/streaming no servidor.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio: 0
+Tempo em projetos pessoais/estudos: 0
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP009
+Tecnologia ou prática: Angular
+Contexto identificado nas fontes: Meta: profissional. Há menção a Angular.js nas competências e Angular (Framework) na lista geral; confirmar versão/família, sem presumir AngularJS 1.x.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso na Meta, em projetos para clientes.
+
+ID: EXP010
+Tecnologia ou prática: Vue.js
+Contexto identificado nas fontes: Alias: VueJs. Apenas listado nos currículos.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso na Meta, em projetos para clientes e projetos internos.
+
+ID: EXP011
+Tecnologia ou prática: TanStack Query
+Contexto identificado nas fontes: Singular: cache e sincronização de estado.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP012
+Tecnologia ou prática: Zodios
+Contexto identificado nas fontes: Singular: integrações e contratos de API.
+Tempo de experiência profissional: 3 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso na Meta, em projetos para clientes.
+
+ID: EXP013
+Tecnologia ou prática: Internacionalização (i18n)
+Contexto identificado nas fontes: Singular: aplicação com suporte à internacionalização.
+Tempo de experiência profissional: 3 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso na Meta
+
+ID: EXP014
+Tecnologia ou prática: Design systems e componentes responsivos
+Contexto identificado nas fontes: Singular e Meta: integração de componentes ao design system; não comprova ferramenta específica.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP015
+Tecnologia ou prática: Gerenciamento de estado e cache
+Contexto identificado nas fontes: Singular: estado isolado/cache; Meta: cache em memória.
+Tempo de experiência profissional: 3 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP016
+Tecnologia ou prática: Otimização de renderização e memoização
+Contexto identificado nas fontes: Singular: redução de renderizações e isolamento de componentes.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP017
+Tecnologia ou prática: Formulários de múltiplas etapas
+Contexto identificado nas fontes: Singular: arquitetura de formulários, upload/download e edição.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Desde a Meta, trabalho em frontend com formulários complexos de múltiplas etapas.
+
+ID: EXP018
+Tecnologia ou prática: Geração de PDF no navegador
+Contexto identificado nas fontes: Órbita Matemática: relatórios no navegador; biblioteca específica não identificada.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Cumprimentos de USs com geração de PDFs na Meta e na Singular.
+
+BACKEND E INTEGRAÇÕES
+======================================================================
+
+ID: EXP019
+Tecnologia ou prática: Node.js
+Contexto identificado nas fontes: Competência/habilidade de backend declarada; duração e projeto profissional específico não documentados.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Meta, Singular e projetos pessoais. Primeira ferramenta de backend na qual me especializei.
+
+ID: EXP020
+Tecnologia ou prática: .NET Framework
+Contexto identificado nas fontes: Singular: backend profissional. Não equivale a ASP.NET Core/.NET moderno.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso em projetos pessoais, como o Wealthy.
+
+ID: EXP021
+Tecnologia ou prática: Entity Framework
+Contexto identificado nas fontes: Singular: acesso a dados. Não comprova Entity Framework Core.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso em projetos pessoais, como o Wealthy.
+
+ID: EXP022
+Tecnologia ou prática: APIs REST
+Contexto identificado nas fontes: Meta e Singular: desenvolvimento/integração profissional.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP023
+Tecnologia ou prática: Operações CRUD
+Contexto identificado nas fontes: Singular: integração com APIs para operações CRUD.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP024
+Tecnologia ou prática: Proxy e APIs de streaming
+Contexto identificado nas fontes: Singular: proxy no servidor Next.js para visualização de arquivos.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Experiência na Meta
+
+ID: EXP025
+Tecnologia ou prática: Integrações de sistemas
+Contexto identificado nas fontes: Meta e Singular: integrações com sistemas e APIs externas.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP026
+Tecnologia ou prática: Manutenção e refatoração de sistemas legados
+Contexto identificado nas fontes: Meta: Java legado, sustentação e confiabilidade em produção.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+BANCOS DE DADOS
+======================================================================
+
+ID: EXP027
+Tecnologia ou prática: PostgreSQL
+Contexto identificado nas fontes: Singular: profissional, DDL/DML e funções.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP028
+Tecnologia ou prática: Oracle Database
+Contexto identificado nas fontes: Aliases: OracleDB/Banco de Dados Oracle. Meta: profissional.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP029
+Tecnologia ou prática: MySQL
+Contexto identificado nas fontes: Declarado no resumo dos currículos; contexto de projeto não identificado.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Apenas em projetos pessoais e educacionais, forte similaridade com PostgreSQL
+
+ID: EXP030
+Tecnologia ou prática: Firebase Realtime Database
+Contexto identificado nas fontes: Alias: Firebase RTDB. Órbita Matemática: projeto pessoal.
+Tempo de experiência profissional: 1 ano
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP031
+Tecnologia ou prática: Modelagem de dados
+Contexto identificado nas fontes: Meta: modelagem profissional; resumo menciona bancos relacionais.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Experiência na modelagem de tabelas em bancos de dados relacionais a partir de objetos. Experiência na Singular também e em projetos pessoais.
+
+ID: EXP032
+Tecnologia ou prática: DDL e DML
+Contexto identificado nas fontes: Singular: operações profissionais no PostgreSQL.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Experiência na Meta e em projetos pessoais
+
+ID: EXP033
+Tecnologia ou prática: Funções de banco de dados
+Contexto identificado nas fontes: Singular: funções no PostgreSQL; não presumir domínio de outras rotinas específicas.
+Tempo de experiência profissional: 4 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Experiência na Singular e na Procergs, na Meta.
+
+CLOUD, SEGURANÇA E ANALYTICS
+======================================================================
+
+ID: EXP034
+Tecnologia ou prática: Microsoft Azure
+Contexto identificado nas fontes: Competência listada, inclusive na Singular; serviços específicos não informados.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Meta também
+
+ID: EXP035
+Tecnologia ou prática: Amazon Web Services (AWS)
+Contexto identificado nas fontes: Certificação AWS Certified Developer - Associate (2026); não estabelece tempo de uso ou experiência profissional.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Projetos pessoais, como Whatsapp Job Tracker e Wealthy. Sem experiência profissional comprovada.
+
+ID: EXP036
+Tecnologia ou prática: Firebase
+Contexto identificado nas fontes: Órbita Matemática: plataforma; detalhar serviços nos blocos correspondentes, sem duplicar tempo.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP037
+Tecnologia ou prática: Firebase Authentication
+Contexto identificado nas fontes: Órbita Matemática: autenticação no projeto pessoal.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP038
+Tecnologia ou prática: Firebase App Check
+Contexto identificado nas fontes: Órbita Matemática: proteção da aplicação no projeto pessoal.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP039
+Tecnologia ou prática: reCAPTCHA Enterprise
+Contexto identificado nas fontes: Órbita Matemática: integração com App Check.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP040
+Tecnologia ou prática: Firebase Emulator Suite
+Contexto identificado nas fontes: Órbita Matemática: verificação de regras de acesso em ambiente emulado.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP041
+Tecnologia ou prática: Regras de segurança do Firebase
+Contexto identificado nas fontes: Órbita Matemática: controle de acesso por aluno e responsável.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP042
+Tecnologia ou prática: Google Analytics
+Contexto identificado nas fontes: Competência listada no projeto Órbita Matemática; escopo não detalhado.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+FERRAMENTAS, TESTES E ENTREGA
+======================================================================
+
+ID: EXP043
+Tecnologia ou prática: Docker
+Contexto identificado nas fontes: Competência listada; contexto/duração não informados.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Experiência na Meta e na Singular
+
+ID: EXP044
+Tecnologia ou prática: Git
+Contexto identificado nas fontes: Competência listada.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Experiência na Meta, Singular e pessoal.
+
+ID: EXP045
+Tecnologia ou prática: GitLab
+Contexto identificado nas fontes: Listada nas competências da experiência Meta; não comprova GitLab CI/CD.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Experiência na Meta para o projeto Mostratec Liberato.
+
+ID: EXP046
+Tecnologia ou prática: GitHub
+Contexto identificado nas fontes: Repositório do Órbita Matemática e referência GitHub nos currículos; detalhes de uso a preencher.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 5 anos
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP047
+Tecnologia ou prática: GitHub Actions
+Contexto identificado nas fontes: Órbita Matemática: automação de publicação do site.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 5 anos
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP048
+Tecnologia ou prática: GitHub Pages
+Contexto identificado nas fontes: Órbita Matemática: hospedagem/publicação do site estático.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 5 anos
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP049
+Tecnologia ou prática: CI/CD
+Contexto identificado nas fontes: Órbita Matemática: automação com GitHub Actions; não atribuir uso profissional.
+Tempo de experiência profissional: 1 ano
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 2 anos
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP050
+Tecnologia ou prática: Vitest
+Contexto identificado nas fontes: Órbita Matemática: testes unitários e de componentes.
+Tempo de experiência profissional: 1 ano
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP051
+Tecnologia ou prática: Playwright
+Contexto identificado nas fontes: Órbita Matemática: testes de ponta a ponta.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP052
+Tecnologia ou prática: Testes unitários
+Contexto identificado nas fontes: Órbita Matemática: testes com Vitest.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP053
+Tecnologia ou prática: Testes de componentes
+Contexto identificado nas fontes: Órbita Matemática: testes com Vitest.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP054
+Tecnologia ou prática: Testes E2E
+Contexto identificado nas fontes: Órbita Matemática: testes com Playwright.
+Tempo de experiência profissional: 1 ano
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP055
+Tecnologia ou prática: Testes funcionais (QA)
+Contexto identificado nas fontes: GVdasa: estágio em testes funcionais; não comprova automação profissional.
+Tempo de experiência profissional: 1 ano
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ARQUITETURA, MÉTODOS E IA
+======================================================================
+
+ID: EXP056
+Tecnologia ou prática: SOLID
+Contexto identificado nas fontes: Prática declarada nos currículos.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP057
+Tecnologia ou prática: Clean Architecture
+Contexto identificado nas fontes: Alias: Arquitetura Limpa. Declarada e aplicada na Singular.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP058
+Tecnologia ou prática: Clean Code
+Contexto identificado nas fontes: Alias: Código Limpo. Declarado e aplicado na Singular.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP059
+Tecnologia ou prática: Domain-Driven Design (DDD)
+Contexto identificado nas fontes: Prática declarada no resumo; contexto e duração a preencher.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 3 anos
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP060
+Tecnologia ou prática: Scrum
+Contexto identificado nas fontes: Metodologia declarada e certificação Scrum Fundamentals (2021); certificação não define duração.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP061
+Tecnologia ou prática: Métodos ágeis
+Contexto identificado nas fontes: Declarados no resumo; detalhar práticas sem duplicar Scrum na avaliação.
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP062
+Tecnologia ou prática: OpenAI Codex
+Contexto identificado nas fontes: Órbita Matemática: uso declarado no desenvolvimento.
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 1 ano
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: EXP063
+Tecnologia ou prática: Desenvolvimento com agentes de IA
+Contexto identificado nas fontes: Currículos: uso/criação de agentes; Órbita: agentes em paralelo. Não comprova agentes em produto de produção.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos: 3 anos
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Uso de Claude Code an Singular
+
+ID: EXP064
+Tecnologia ou prática: Criação e uso de skills
+Contexto identificado nas fontes: Currículos e Órbita: skills reutilizáveis para desenvolvimento.
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+TECNOLOGIAS OU PRÁTICAS ADICIONAIS
+======================================================================
+Copie este bloco para cada item que desejar acrescentar.
+
+ID: (opcional para novos itens)
+Tecnologia ou prática:
+Contexto:
+Tempo de experiência profissional:
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: (opcional para novos itens)
+Tecnologia ou prática: TDD
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações:
+
+ID: (opcional para novos itens)
+Tecnologia ou prática: TailwindCSS
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Singular e projetos pessoais
+
+ID: (opcional para novos itens)
+Tecnologia ou prática: MediatR
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Singular e projetos pessoais
+
+ID: (opcional para novos itens)
+Tecnologia ou prática: Jira
+Tempo de experiência profissional: 2 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Singular e projetos pessoais
+
+ID: (opcional para novos itens)
+Tecnologia ou prática: Postman
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Meta, Singular e projetos pessoais
+
+ID: (opcional para novos itens)
+Tecnologia ou prática: Swagger
+Tempo de experiência profissional: 5 anos
+Tempo de estágio:
+Tempo em projetos pessoais/estudos:
+Períodos de uso, se preferir informar datas:
+Versões, serviços ou ferramentas específicas:
+Último uso:
+Observações: Meta, Singular e projetos pessoais
+

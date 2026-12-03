@@ -1,0 +1,37 @@
+# Perfil verificável de Lucas Moura
+
+Este perfil é complementar. Releia experiencia-tecnologias.txt a cada avaliação: respostas preenchidas por Lucas têm prioridade por campo sobre este perfil e os currículos. Preferências confirmadas no chat prevalecem. Não inferir experiência por simples lista de palavras-chave.
+
+## Fonte principal preenchível
+
+- `../Docs/experiencia-tecnologias.txt`: tempos, contextos, versões e observações declarados pelo candidato. Os contextos pré-preenchidos são referências, não respostas. Citar o ID EXP e o campo utilizado.
+- Campo vazio ou item ausente permite consulta complementar a este perfil e aos materiais profissionais. Uma resposta em um campo não resolve campos vazios de outro contexto.
+- "Não sei estimar" mantém tempo desconhecido; "0"/"não tenho experiência" são respostas explícitas no contexto informado. Em conflito interno ou ambiguidade, registrar pendência.
+- Nunca converter duração de emprego em duração de tecnologia, usar currículo como teto de experiência ou somar períodos simultâneos. Durações profissionais, estágio e projetos pessoais permanecem separadas.
+- Resposta explícita prevalece sobre inferências divergentes; registrar a origem como declaração do candidato, sem afirmar comprovação externa. Este documento não atualiza automaticamente currículos.
+
+## Fontes
+
+- Referência principal: ../Docs/Resumes/Resume.pdf (consultada nesta implementação).
+- Referência complementar: ../Docs/Resumes//Docs/Currículo.pdf (consultar para conflitos, sem sobrescrever originais).
+- Referência adicional: ../Docs/Resumes/Resume_Coders.pdf. Não substituir trechos completos dos outros currículos por passagens truncadas nesta versão.
+- Correções explícitas deste chat: remoto elegível do Brasil; híbrido na Região Metropolitana de Porto Alegre; presencial excluído; frontend/backend/full stack Pleno e Sênior.
+
+## Evidências
+
+| ID | Contexto | Evidência e limites |
+| --- | --- | --- |
+| P01 | Singular, profissional, 11/2024–06/2026 | React, Next.js, TypeScript, APIs REST, formulários, internacionalização e otimização de renderizações. Sem comprovação de cinco anos em React. |
+| P02 | Singular, profissional | C#, .NET Framework, Entity Framework, PostgreSQL, DDL/DML e funções. Não prova ASP.NET Core nem EF Core. |
+| P03 | Singular, profissional | Clean Code/Clean Architecture, cache, TanStack Query, Zodios, streaming/proxy e contratos frontend/backend. |
+| P04 | Meta (consultoria brasileira), profissional, 01/2023–11/2024 | Angular, TypeScript, Java, OracleDB, REST, modelagem SQL, integrações e sustentação em produção. Não comprova versão Java, Spring, Kafka, microserviços ou gestão de pessoas. |
+| P05 | Meta, estágio, 04/2021–01/2023 | Desenvolvimento frontend/backend, Mostratec Digital e Identidade Funcional. Não atribuir stack por projeto além do que a fonte comprovar. |
+| P06 | GVdasa, estágio, 02/2021–04/2021 | QA funcional. Não prova automação profissional de testes. |
+| P07 | Órbita Matemática, projeto pessoal | React, TypeScript, Firebase RTDB, Authentication, App Check, reCAPTCHA Enterprise e testes de regras no Emulator Suite. |
+| P08 | Órbita Matemática, projeto pessoal | Vitest, testes de componentes/unidade, Playwright E2E, GitHub Actions e GitHub Pages. Não apresentar como experiência profissional em CI/CD/testes automatizados. |
+| P09 | Currículo, competência declarada | Node.js, Docker, Vue.js, Git, MySQL e Azure. Node.js não tem duração nem projeto profissional específico documentados; Vue apenas listado. Azure listado também na experiência Singular, sem serviços específicos comprovados. |
+| P10 | Certificação | AWS Certified Developer – Associate, 2026. Não prova experiência profissional em AWS nem uso de serviços específicos em produção. |
+| P11 | Idiomas | Português nativo; inglês com proficiência profissional declarada, curso B2. Não elevar para C1/C2 ou nativo. |
+| P12 | Formação | Ciência da Computação (2022–2030) e Licenciatura em Matemática (2024–2033), UNISINOS: em andamento. Técnico em Eletrônica 2017–2021. Não alegar graduação concluída. |
+| P13 | Práticas | SOLID, Clean Architecture, Scrum e desenvolvimento com agentes/skills constam no currículo. Não prova experiência profissional construindo servidores MCP. |
+
