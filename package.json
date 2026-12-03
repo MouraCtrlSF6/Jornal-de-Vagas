@@ -1,0 +1,14 @@
+{
+  "name": "jornal-de-vagas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mcp": "node scripts/start_playwright_mcp.mjs",
+    "test": "python -m unittest discover -s tests -v",
+    "test:mcp": "node tests/test_playwright_mcp.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@playwright/mcp": "0.0.86"
+  }
+}

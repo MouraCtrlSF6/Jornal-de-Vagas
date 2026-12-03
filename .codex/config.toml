@@ -1,0 +1,4 @@
+[mcp_servers.playwright]
+command = "node"
+args = ["/workspace/Jornal-de-Vagas/scripts/start_playwright_mcp.mjs", "--stdio"]
+cwd = "/workspace/Jornal-de-Vagas"
