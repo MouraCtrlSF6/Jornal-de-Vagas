@@ -7,13 +7,13 @@ Este perfil é complementar. Releia experiencia-tecnologias.txt a cada avaliaç�
 - `../Docs/experiencia-tecnologias.txt`: tempos, contextos, versões e observações declarados pelo candidato. Os contextos pré-preenchidos são referências, não respostas. Citar o ID EXP e o campo utilizado.
 - Campo vazio ou item ausente permite consulta complementar a este perfil e aos materiais profissionais. Uma resposta em um campo não resolve campos vazios de outro contexto.
 - "Não sei estimar" mantém tempo desconhecido; "0"/"não tenho experiência" são respostas explícitas no contexto informado. Em conflito interno ou ambiguidade, registrar pendência.
-- Nunca converter duração de emprego em duração de tecnologia, usar currículo como teto de experiência ou somar períodos simultâneos. Durações profissionais, estágio e projetos pessoais permanecem separadas.
+- Nunca converter duração de emprego em duração de tecnologia, usar currículo como teto de experiência ou somar períodos simultâneos. Para a avaliação, tempo de estágio e tempo efetivo contam juntos como experiência profissional, sem distinção de pontuação. Projetos pessoais e estudos continuam separados.
 - Resposta explícita prevalece sobre inferências divergentes; registrar a origem como declaração do candidato, sem afirmar comprovação externa. Este documento não atualiza automaticamente currículos.
 
 ## Fontes
 
 - Referência principal: ../Docs/Resumes/Resume.pdf (consultada nesta implementação).
-- Referência complementar: ../Docs/Resumes//Docs/Currículo.pdf (consultar para conflitos, sem sobrescrever originais).
+- Referência complementar: ../Docs/Resumes/Currículo.pdf (consultar para conflitos, sem sobrescrever originais).
 - Referência adicional: ../Docs/Resumes/Resume_Coders.pdf. Não substituir trechos completos dos outros currículos por passagens truncadas nesta versão.
 - Correções explícitas deste chat: remoto elegível do Brasil; híbrido na Região Metropolitana de Porto Alegre; presencial excluído; frontend/backend/full stack Pleno e Sênior.
 

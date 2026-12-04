@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+.cache/
+.playwright-mcp/
+pdfs/
+results/
+test-results/
+playwright-report/
+tmp/
+*.json.tmp
