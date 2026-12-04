@@ -1,0 +1,19 @@
+{
+  "name": "jornal-de-vagas-agent",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "python -m unittest discover -s tests -v && node --test tests/*.test.js",
+    "cleanup": "python src/digest/job_digest.py cleanup"
+  },
+  "dependencies": {
+    "@openai/codex-sdk": "0.173.0",
+    "ajv": "8.20.0",
+    "resend": "6.41.0"
+  }
+}

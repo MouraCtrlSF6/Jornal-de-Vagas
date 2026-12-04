@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "digest"))
 from job_digest import (combined_professional_months, compatibility, eligible,
                         local_time, prepare, record_delivery, select_jobs)
 import job_digest
@@ -121,13 +121,14 @@ class DigestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             record_delivery(EMPTY, delivery, "", START)
         updated = record_delivery(EMPTY, delivery, "gmail-123", START)
-        self.assertEqual(updated["sent_jobs"][0]["gmail_message_id"], "gmail-123")
+        self.assertEqual(updated["sent_jobs"][0]["message_id"], "gmail-123")
         self.assertEqual(EMPTY["sent_jobs"], [])
         self.assertEqual(len(record_delivery(updated, delivery, "gmail-124", START)["sent_jobs"]), 1)
 
     def test_cli_writes_and_reloads_history(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "history.json"
+            path = Path(directory) / "agent/data/history.json"
+            path.parent.mkdir(parents=True)
             path.write_text(json.dumps(EMPTY))
             delivery = {"to": "lucassiyahoo.com.br@gmail.com", "jobs": [job()]}
             payload = {"delivery": delivery, "gmail_message_id": "gmail-123", "sent_at": START}
@@ -138,9 +139,17 @@ class DigestTests(unittest.TestCase):
                 job_digest.main()
                 self.assertEqual(json.loads(output.getvalue()), {"recorded": 1})
             history = json.loads(path.read_text())
-            self.assertEqual(history["sent_jobs"][0]["gmail_message_id"], "gmail-123")
+            self.assertEqual(history["sent_jobs"][0]["message_id"], "gmail-123")
             self.assertEqual(select_jobs({"started_at": START, "jobs": [job()]}, history, COMPANIES), [])
             self.assertFalse(path.with_suffix(".json.tmp").exists())
+
+    def test_old_gmail_records_remain_deduplicated_with_new_provider(self):
+        old_job = {**job(), 'gmail_message_id': 'gmail-old', 'sent_at': START}
+        history = {'sent_jobs': [old_job]}
+        updated = record_delivery(history, {'to': job_digest.RECIPIENT, 'jobs': [job(), job(job_id='43')]}, 'resend-123', START)
+        self.assertEqual(updated['sent_jobs'][0], old_job)
+        self.assertEqual(updated['sent_jobs'][1]['message_id'], 'resend-123')
+        self.assertEqual(len(updated['sent_jobs']), 2)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,15 @@
+{
+  "sent_jobs": [],
+  "confirmed_runs": {
+    "2026-12-04_20261204T192956220Z": {
+      "message_id": "01a2428a-57d8-765c-8abd-9d9a556fc3d9",
+      "sent_at": "2026-12-04T19:31:32.824Z",
+      "collection_report": "/workspace/Jornal-de-Vagas/collector/results/2026-12-04_20261204T192956220Z.json"
+    },
+    "2026-12-04_20261204T194037580Z": {
+      "message_id": "01a24293-b541-74af-9082-9a55d67f10c8",
+      "sent_at": "2026-12-04T19:41:46.571Z",
+      "collection_report": "/workspace/Jornal-de-Vagas/collector/results/2026-12-04_20261204T194037580Z.json"
+    }
+  }
+}
