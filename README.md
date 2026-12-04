@@ -95,3 +95,5 @@ A validação real percorre as 39 empresas e gera amostras de PDFs por portal;
 não substitui o modo de produção, que gera todos os documentos. Resultados ficam
 em results/validation-*.json. Um relatório incompleto não equivale a sucesso
 nas empresas que falharam. Artefatos e dependências não são versionados.
+
+Resultados desta migração: [validação das 39 empresas](Docs/migration-validation.md).
