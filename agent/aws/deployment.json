@@ -1,0 +1,62 @@
+{
+  "region": "sa-east-1",
+  "functionName": "jornal-de-vagas-start",
+  "functionArn": "arn:aws:lambda:sa-east-1:987653905830:function:jornal-de-vagas-start",
+  "roleArn": "arn:aws:iam::987653905830:role/jornal-de-vagas-lambda-ssh",
+  "runtime": "python3.13",
+  "architecture": "x86_64",
+  "handler": "lambda_function.handler",
+  "memorySize": 256,
+  "timeout": 180,
+  "codeSha256": "JG6nZdPB/OL+VvsWQA3pcrPk9B15VOp5Znoz240Cc7U=",
+  "packageBucket": "jornal-de-vagas-deploy-987653905830-sa-east-1",
+  "packageKey": "lambda/jornal-de-vagas-start.zip",
+  "logGroup": "/aws/lambda/jornal-de-vagas-start",
+  "environment": {
+    "LIGHTSAIL_INSTANCE": "Bots",
+    "CONTAINER_NAME": "jornal-de-vagas"
+  },
+  "validation": {
+    "date": "2026-12-04",
+    "event": { "validate_only": true },
+    "requestId": "f2e3e45a-8606-43a2-ad7e-f60868a1e008",
+    "result": "SSH conectado; container em estado created; acesso temporario removido",
+    "taskStarted": false
+  },
+  "containerDeployment": {
+    "date": "2026-12-04",
+    "image": "987653905830.dkr.ecr.sa-east-1.amazonaws.com/jornal-de-vagas:0.3.1",
+    "imageDigest": "sha256:62e0501c518cb17fb67b70f87f71b69407e70de2c4a477477689e42ecb3ee589",
+    "containerId": "30f8892a6ee85c2f3699c90e9c7dc1aa8e393b50f91229fbb387338f1b952a21",
+    "previousContainer": "jornal-de-vagas-before-sandbox-20261204",
+    "apparmorProfile": "jornal-de-vagas",
+    "seccomp": "unconfined",
+    "capabilities": ["SYS_ADMIN", "SYS_CHROOT", "SETUID", "SETGID", "SYS_PTRACE"],
+    "codexSandbox": "workspace-write",
+    "historySha256": "26a82c49756473cfc8654c1669e80d13ad8b53c3ecc8904fb2651649788c1adb",
+    "testsPassed": 65,
+    "codexLogin": "ChatGPT",
+    "taskStarted": false
+  },
+  "schedule": {
+    "name": "jornal-de-vagas-daily-0700",
+    "arn": "arn:aws:scheduler:sa-east-1:987653905830:schedule/default/jornal-de-vagas-daily-0700",
+    "group": "default",
+    "state": "ENABLED",
+    "expression": "cron(0 10 * * ? *)",
+    "timezone": "UTC",
+    "localTime": "07:00 GMT-3",
+    "flexibleTimeWindow": "OFF",
+    "roleArn": "arn:aws:iam::987653905830:role/jornal-de-vagas-scheduler",
+    "input": {},
+    "firstExpectedRun": "2026-12-05T07:00:00-03:00",
+    "validation": {
+      "date": "2026-12-04",
+      "method": "Agendamento temporario com validate_only=true",
+      "lambdaRequestId": "9e6b133a-b0bd-4a44-9a51-da325c4dcf4a",
+      "result": "Scheduler invocou Lambda; SSH consultou container em estado created; execucao sem erro",
+      "temporaryScheduleRemoved": true,
+      "taskStarted": false
+    }
+  }
+}
