@@ -1,4 +1,4 @@
-"""Cálculo, seleção, HTML e histórico. A navegação e o Gmail pertencem ao Codex."""
+"""Cálculo, seleção, HTML e histórico. A coleta pertence ao SDK; avaliação e Gmail pertencem ao Codex."""
 from __future__ import annotations
 
 import argparse
@@ -192,7 +192,8 @@ def prepare(run, history, companies):
     html = template.substitute(title=e(f"Jornal de Vagas — {date}"), notice=notice,
                                heading="Vagas encontradas", introduction=introduction,
                                tables=render_tables(jobs, companies))
-    return {"to": RECIPIENT, "subject": subject, "html": html, "started_at": run["started_at"],
+    return {**({"collection_report": run["collection_report"]} if run.get("collection_report") else {}),
+            "to": RECIPIENT, "subject": subject, "html": html, "started_at": run["started_at"],
             "jobs": [{k: j.get(k) for k in ("company_id", "job_id", "url", "title")} for j in jobs]}
 
 
@@ -202,7 +203,7 @@ def record_delivery(history, delivery, message_id, sent_at):
     if delivery["to"] != RECIPIENT:
         raise ValueError("Destinatário diferente do autorizado")
     seen = {job_key(j) for j in history["sent_jobs"]}
-    result = {"sent_jobs": list(history["sent_jobs"])}
+    result = {**history, "sent_jobs": list(history["sent_jobs"])}
     for job in delivery["jobs"]:
         if job_key(job) not in seen:
             result["sent_jobs"].append({**job, "sent_at": sent_at, "gmail_message_id": message_id})
@@ -210,9 +211,60 @@ def record_delivery(history, delivery, message_id, sent_at):
     return result
 
 
+def collection(report_path):
+    """Read the exact finished SDK report; never modify collection artifacts."""
+    report = load_json(report_path)
+    if not report.get("finishedAt"):
+        raise ValueError("Aguarde o término do coletor antes de avaliar")
+    results = {company["companyId"]: company for company in report["companies"]}
+    coverage, documents = {}, []
+    for company in load_json(ROOT / "empresas.json"):
+        result = results.get(company["id"])
+        if result is None:
+            coverage[company["id"]] = {"status": "failed", "reason": report.get("error") or "Empresa não consultada nesta execução"}
+            continue
+        errors = result.get("errors", [])
+        coverage[company["id"]] = {"status": "complete"} if result["status"] == "completed" else {
+            "status": "failed", "reason": "; ".join(error["stage"] + ": " + error["message"] for error in errors) or "Coleta incompleta"}
+        for job in result.get("jobs", []):
+            document = job.get("document", {})
+            if document.get("status") == "completed":
+                documents.append({"company_id": company["id"], "job_id": job.get("id"), "title": job["title"],
+                                  "url": job["url"], "pdf_path": document["pdfPath"], "metadata_path": document["metadataPath"]})
+    return {"run_id": report["runId"], "collection_report": str(Path(report_path).resolve()),
+            "started_at": report["startedAt"], "coverage": coverage, "documents": documents}
+
+
+def cleanup_pdfs(report_path, history, message_id):
+    report_path = Path(report_path).resolve()
+    report = load_json(report_path)
+    receipt = history.get("confirmed_runs", {}).get(report["runId"], {})
+    if not message_id or receipt.get("gmail_message_id") != message_id or receipt.get("collection_report") != str(report_path):
+        raise ValueError("Limpeza exige envio confirmado e registro desta execução no histórico")
+    if not report.get("finishedAt"):
+        raise ValueError("Coleta ainda não finalizada")
+    pdf_root = (ROOT / "pdfs").resolve()
+    paths = []
+    for company in report["companies"]:
+        for job in company.get("jobs", []):
+            document = job.get("document", {})
+            if document.get("status") != "completed":
+                continue
+            path = Path(document["pdfPath"]).resolve()
+            if not path.is_relative_to(pdf_root) or path.suffix != ".pdf" or path.parent.name != report["runId"]:
+                raise ValueError("PDF fora da pasta da execução atual")
+            paths.append(path)
+    deleted = 0
+    for path in set(paths):
+        if path.exists():
+            path.unlink()
+            deleted += 1
+    return {"deleted_pdfs": deleted, "run_id": report["runId"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["profile", "prepare", "record"])
+    parser.add_argument("command", choices=["profile", "collection", "prepare", "record", "cleanup"])
     args = parser.parse_args()
     if args.command == "profile":
         output = profile()
@@ -220,10 +272,20 @@ def main():
         payload = json.load(sys.stdin)
         path = ROOT / "history.json"
         history = load_json(path)
-        if args.command == "prepare":
+        if args.command == "collection":
+            output = collection(payload["collection_report"])
+        elif args.command == "cleanup":
+            output = cleanup_pdfs(payload["collection_report"], history, payload["gmail_message_id"])
+        elif args.command == "prepare":
             output = prepare(payload, history, load_json(ROOT / "empresas.json"))
         else:
             updated = record_delivery(history, payload["delivery"], payload["gmail_message_id"], payload["sent_at"])
+            report_path = payload["delivery"].get("collection_report")
+            if report_path:
+                run = collection(report_path)
+                updated["confirmed_runs"] = {**updated.get("confirmed_runs", {}), run["run_id"]: {
+                    "gmail_message_id": payload["gmail_message_id"], "sent_at": payload["sent_at"],
+                    "collection_report": run["collection_report"]}}
             temporary = path.with_suffix(".json.tmp")
             temporary.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             temporary.replace(path)
