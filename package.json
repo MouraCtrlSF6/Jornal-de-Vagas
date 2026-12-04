@@ -1,14 +1,21 @@
 {
   "name": "jornal-de-vagas",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "mcp": "node scripts/start_playwright_mcp.mjs",
-    "test": "python -m unittest discover -s tests -v && node --test tests/test_navigation_retry.mjs tests/test_target_validation.mjs",
-    "test:mcp": "node tests/test_playwright_mcp.mjs"
+    "start": "node scripts/collect.mjs",
+    "test": "python -m unittest discover -s tests -v && node --test tests/unit/*.test.js",
+    "test:browser": "node scripts/test_browser.mjs",
+    "cleanup": "python scripts/job_digest.py cleanup"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "@playwright/mcp": "0.0.86"
+    "playwright": "1.65.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
   }
 }
