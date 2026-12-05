@@ -14,6 +14,7 @@ function execute(command, payload, projectRoot) {
     });
 
     let stdout = "";
+
     let stderr = "";
 
     child.stdout.setEncoding("utf8").on("data", (chunk) => {

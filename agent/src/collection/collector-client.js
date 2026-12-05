@@ -43,11 +43,14 @@ const runCollection = async (projectRoot, dependencies) => {
       resolve({ code, signal, lastLine });
     });
 
+    console.log("[INFO]: Coletor começou a trabalhar.\n");
   });
 };
 
 export async function orchestrateCollection(projectRoot, dependencies = {}) {
   const { code, signal, lastLine } = await runCollection(projectRoot, dependencies);
+
+  console.log("[INFO]: Coletor finalizou a coleta.\n");
 
   if (signal || (code !== 0 && code !== 1)) {
     throw new Error(

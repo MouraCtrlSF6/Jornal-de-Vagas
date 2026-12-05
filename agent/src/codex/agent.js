@@ -31,6 +31,8 @@ export class Agent {
   }
 
   runThread(instructions, thread, options = {}) {
+    console.log("[INFO]: Enviando instruções ao agente.\n");
+
     return thread.run(instructions, options);
   }
 

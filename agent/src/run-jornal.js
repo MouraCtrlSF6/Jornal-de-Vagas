@@ -11,11 +11,19 @@ export async function runJournal(config, dependencies = {}) {
   const record = dependencies.recordDelivery ?? recordDelivery;
   const cleanup = dependencies.cleanupPdfs ?? cleanupPdfs;
 
+  console.log("[INFO]: Iniciando o coletor.\n");
+
   const collectionReport = await collect(config.projectRoot);
+
+  console.log("[INFO]: O coletor finalizou o trabalho.\n");
+
+  console.log("[INFO]: Iniciando o agente.\n");
 
   const { threadId, delivery, usage } = await agent.evaluateJobs({
     collectionReport
   });
+
+  console.log("[INFO]: O agente finalizou o trabalho.\n");
 
   if (
     path.resolve(config.projectRoot, delivery.collection_report) !==
@@ -30,6 +38,8 @@ export async function runJournal(config, dependencies = {}) {
     );
   }
 
+  console.log("[INFO]: Enviando email.\n");
+
   const receipt = await send({
     ...config.email,
     to: delivery.to,
@@ -43,6 +53,8 @@ export async function runJournal(config, dependencies = {}) {
     );
   }
 
+  console.log("[INFO]: Email enviado.\n");
+
   const messageId = receipt.messageId;
 
   const sentAt = new Date().toISOString();
@@ -54,11 +66,15 @@ export async function runJournal(config, dependencies = {}) {
     sentAt
   });
 
+  console.log("[INFO]: Iniciando limpeza dos PDFs.\n");
+
   await cleanup({
     projectRoot: config.projectRoot,
     collectionReport: delivery.collection_report,
     messageId
   });
+
+  console.log("[INFO]: Limpeza concluída.\n");
 
   return {
     status: "sent",
