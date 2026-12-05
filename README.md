@@ -6,7 +6,7 @@ Aplicação sob demanda, com duas camadas independentes:
 - agent/: Codex SDK, avaliação dos PDFs, cálculo, email, histórico e limpeza.
 
 ```text
-SSH → container → agente dispara coletor → PDFs/JSONs
+SSH → container → aplicação dispara e aguarda coletor → relatório final + PDFs/JSONs
     → agente avalia → utilitário calcula notas e prepara HTML
     → serviço envia email → registro → limpeza dos PDFs → encerramento
 ```
@@ -14,6 +14,11 @@ SSH → container → agente dispara coletor → PDFs/JSONs
 O agente lê agent/src/codex/prompts/job-search.md. As fontes do candidato estão
 em agent/docs/, o template em agent/email/template/job-digest.html e o histórico
 em agent/data/history.json. O cadastro único permanece no coletor.
+
+A aplicação acompanha uma única coleta até o processo encerrar, sem timeout
+global ou reinício automático. Somente após validar a linha final e o relatório
+com `finishedAt` chama o Codex para avaliar essa execução. Coletas incompletas
+com relatório final podem ser avaliadas; falhas sem relatório interrompem o fluxo.
 
 O agendamento fica fora da aplicação. O EventBridge Scheduler chama a Lambda
 `jornal-de-vagas-start` diariamente às 07:00 GMT-3. Ela inicia por SSH o container

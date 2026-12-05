@@ -38,14 +38,16 @@ Jornal de Vagas/
 │   ├── src/
 │   │   ├── main.js                     # Entrada por comando; executa a rotina e encerra.
 │   │   ├── config.js                   # Configuração da aplicação e do serviço de email.
-│   │   ├── run-jornal.js              # Chama Agent.evaluateJobs; envia, registra e limpa.
+│   │   ├── run-jornal.js               # Aguarda coleta, chama Agent; envia, registra e limpa.
+│   │   ├── collection/
+│   │   │   └── collector-client.js     # Executa o coletor e valida o relatório após close.
 │   │   │
 │   │   ├── codex/
 │   │   │   ├── agent.js                # Classe Agent: configura Codex e coordena a avaliação.
 │   │   │   ├── instructions.js         # Carrega as instruções da rotina.
 │   │   │   ├── assessment.schema.json  # Contrato estruturado da resposta do agente.
 │   │   │   ├── prompts/
-│   │   │   │   └── job-search.md       # Fluxo: disparar coletor, avaliar e preparar delivery.
+│   │   │   │   └── job-search.md       # Avalia a coleta já encerrada e prepara delivery.
 │   │   │   └── utils/
 │   │   │       └── path-resolver.js    # Classe PathResolver: projectRoot() e codexPath().
 │   │   │
@@ -67,6 +69,7 @@ Jornal de Vagas/
 │   │
 │   └── tests/
 │       ├── agent.test.js               # Integração simulada com SDK e validação da resposta.
+│       ├── collector-client.test.js    # Espera, logs, relatório final e falhas do processo.
 │       ├── run-jornal.test.js         # Fluxo de avaliação, envio, registro e limpeza.
 │       ├── email-service.test.js       # Envio e falhas com provedor simulado.
 │       ├── test_collection.py          # Testes existentes do adaptador de relatórios e limpeza.

@@ -2,8 +2,10 @@
 
 Leia agent/src/codex/prompts/job-search.md antes da rotina.
 collector/empresas.json é o cadastro único.
-O agente dispara npm start --prefix collector, aguarda e lê os PDFs/JSONs desta
-execução. A coleta usa Playwright SDK e Chromium com interface. Durante a rotina,
+A aplicação dispara npm start --prefix collector e aguarda o processo encerrar.
+Só então chama o agente com o caminho exato do relatório final; o agente lê os
+PDFs/JSONs dessa execução e não inicia o coletor. A coleta usa Playwright SDK e
+Chromium com interface. Durante a rotina,
 o agente não usa MCP, não navega nos portais nem inspeciona ou modifica o coletor.
 
 agent/docs contém perfil, experiências e currículos. Estágio e tempo efetivo

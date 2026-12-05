@@ -1,14 +1,28 @@
+import path from "node:path";
 import { Agent } from "./codex/agent.js";
+import { orchestrateCollection } from "./collection/collector-client.js";
 import { cleanupPdfs, recordDelivery } from "./digest/digest-client.js";
 import { sendEmail } from "./email/email-service.js";
 
 export async function runJournal(config, dependencies = {}) {
   const agent = dependencies.agent ?? new Agent();
+  const collect = dependencies.runCollection ?? orchestrateCollection;
   const send = dependencies.sendEmail ?? sendEmail;
   const record = dependencies.recordDelivery ?? recordDelivery;
   const cleanup = dependencies.cleanupPdfs ?? cleanupPdfs;
 
-  const { threadId, delivery, usage } = await agent.evaluateJobs();
+  const collectionReport = await collect(config.projectRoot);
+
+  const { threadId, delivery, usage } = await agent.evaluateJobs({
+    collectionReport
+  });
+
+  if (
+    path.resolve(config.projectRoot, delivery.collection_report) !==
+    collectionReport
+  ) {
+    throw new Error("O relatório do delivery difere da coleta desta execução.");
+  }
 
   if (delivery.to !== config.email.to) {
     throw new Error(
@@ -30,6 +44,7 @@ export async function runJournal(config, dependencies = {}) {
   }
 
   const messageId = receipt.messageId;
+
   const sentAt = new Date().toISOString();
 
   await record({

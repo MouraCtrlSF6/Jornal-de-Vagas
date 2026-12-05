@@ -34,11 +34,11 @@ export class Agent {
     return thread.run(instructions, options);
   }
 
-  async evaluateJobs(signal) {
+  async evaluateJobs({ collectionReport, signal }) {
     const schemaUrl = new URL("./assessment.schema.json", import.meta.url);
 
     const [instructions, schemaText] = await Promise.all([
-      loadInstructions(),
+      loadInstructions(collectionReport),
       readFile(schemaUrl, "utf8")
     ]);
 

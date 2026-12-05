@@ -1,9 +1,21 @@
 # Agente
 
-Execução sob demanda, sem servidor HTTP nem agendamento interno. A classe Agent
-usa GPT-6 Luna com raciocínio medium, inicia o coletor, aguarda seu resultado,
+Execução sob demanda, sem servidor HTTP nem agendamento interno. A aplicação
+executa `npm start --prefix collector`, acompanha seus logs e aguarda o evento
+`close` do processo. Só então a classe Agent
 avalia os PDFs e prepara o delivery pelo utilitário Python. A aplicação envia
-pelo Resend, registra o ID confirmado e somente então limpa os PDFs atuais.
+o email, registra o ID confirmado e somente então limpa os PDFs atuais.
+
+O adaptador `src/collection/collector-client.js` aceita código 0 com status
+`completed` e código 1 com `incomplete`, capturando o caminho exato da linha
+`Resultado: STATUS. CAMINHO`. Exige JSON válido, `finishedAt` e status coerente.
+Silêncio nos logs não encerra a espera; não há timeout global nem segunda coleta.
+Falha ao iniciar, encerramento por sinal ou resultado inválido interrompem o
+fluxo antes do Codex e do envio, sem recorrer a relatórios antigos.
+
+`Agent.evaluateJobs({ collectionReport, signal })` recebe o relatório já finalizado.
+As instruções proíbem iniciar ou reiniciar o coletor. A aplicação também verifica
+se o delivery pertence ao relatório desta execução antes de enviar o email.
 
 ## Dependências locais
 
