@@ -24,19 +24,25 @@
     "taskStarted": false
   },
   "containerDeployment": {
-    "date": "2026-12-04",
-    "image": "987653905830.dkr.ecr.sa-east-1.amazonaws.com/jornal-de-vagas:0.3.1",
-    "imageDigest": "sha256:62e0501c518cb17fb67b70f87f71b69407e70de2c4a477477689e42ecb3ee589",
-    "containerId": "30f8892a6ee85c2f3699c90e9c7dc1aa8e393b50f91229fbb387338f1b952a21",
-    "previousContainer": "jornal-de-vagas-before-sandbox-20261204",
+    "date": "2026-12-05",
+    "image": "987653905830.dkr.ecr.sa-east-1.amazonaws.com/jornal-de-vagas:0.3.2",
+    "imageDigest": "sha256:06dbb2bad704f1f81dab293be95e64439c056bbca7b6b50d9ff6059508276282",
+    "sourceRevision": "f75947145be4dd595cdd370cf709f1119b326202",
+    "containerId": "1be08172693eeeca626c7d00a25382bcdffa51374fb267b49269ea954a01d206",
+    "previousContainer": "jornal-de-vagas-before-0.3.2-20261205",
     "apparmorProfile": "jornal-de-vagas",
     "seccomp": "unconfined",
     "capabilities": ["SYS_ADMIN", "SYS_CHROOT", "SETUID", "SETGID", "SYS_PTRACE"],
     "codexSandbox": "workspace-write",
     "historySha256": "26a82c49756473cfc8654c1669e80d13ad8b53c3ecc8904fb2651649788c1adb",
-    "testsPassed": 65,
+    "testsPassed": 79,
     "codexLogin": "ChatGPT",
-    "taskStarted": false
+    "taskStarted": false,
+    "lambdaValidation": {
+      "event": { "validate_only": true },
+      "statusCode": 200,
+      "result": "Novo container identificado em estado created; sandbox validado; historico e configuracao de email preservados"
+    }
   },
   "schedule": {
     "name": "jornal-de-vagas-daily-0700",

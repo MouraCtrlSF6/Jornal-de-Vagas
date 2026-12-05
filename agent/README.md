@@ -106,11 +106,11 @@ aguardar o término da tarefa, assim como a Lambda. Consulte o resultado com
 `docker logs jornal-de-vagas` e `docker inspect jornal-de-vagas`. O container
 encerrado permanece disponível com logs e código de saída.
 
-`JORNAL_IMAGE` é uma variável do shell e tem padrão `jornal-de-vagas:0.3.1`.
+`JORNAL_IMAGE` é uma variável do shell e tem padrão `jornal-de-vagas:0.3.2`.
 Para a imagem privada, autentique o Docker no ECR, faça o pull e exporte o endereço:
 
 ```sh
-export JORNAL_IMAGE=987653905830.dkr.ecr.sa-east-1.amazonaws.com/jornal-de-vagas:0.3.1
+export JORNAL_IMAGE=987653905830.dkr.ecr.sa-east-1.amazonaws.com/jornal-de-vagas:0.3.2
 docker pull "$JORNAL_IMAGE"
 sudo env JORNAL_IMAGE="$JORNAL_IMAGE" JORNAL_RUNTIME_DIR=/opt/jornal-de-vagas \
   sh agent/scripts/docker.sh create
