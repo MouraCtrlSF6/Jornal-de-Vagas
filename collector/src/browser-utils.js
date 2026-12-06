@@ -1,4 +1,4 @@
-import { setTimeout as delay } from 'node:timers/promises';
+import { setTimeout as delay } from "node:timers/promises";
 export async function dismissCookies(page, names = []) {
   for (const name of names) {
     const button = page.getByRole("button", { name, exact: true }).first();
@@ -26,25 +26,38 @@ export async function dismissCookies(page, names = []) {
 export async function navigate(page, url, { wait = delay } = {}) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     const response = await page.goto(url, { waitUntil: "domcontentloaded" });
+
     const status = response?.status() ?? null;
+
     if (status === 503 && attempt < 3) {
       await wait(15000);
       continue;
     }
-    if (status >= 400) throw new Error(`HTTP ${status}: ${url} (${attempt} tentativa(s))`);
-    return { status, attempts: attempt };
+
+    if (status >= 400) {
+      throw new Error(`HTTP ${status}: ${url} (${attempt} tentativa(s))`);
+    }
+
+    return {
+      status,
+      attempts: attempt
+    };
   }
 }
 
 export async function assertAccessible(page) {
   const title = await page.title();
+
   const body = (await page.locator("body").innerText()).trim();
-  if (
-    (await page.locator('input[type="password"]').first().isVisible()) ||
-    /\/auth\/realms\//.test(page.url())
-  ) {
+
+  const passwordField = await page.locator('input[type="password"]').first();
+
+  const isPasswordFieldVisible = await passwordField.isVisible();
+
+  if (isPasswordFieldVisible || /\/auth\/realms\//.test(page.url())) {
     throw new Error("login_required: portal exige autenticação");
   }
+
   if (
     /just a moment|access denied|attention required|forbidden|robot check/i.test(
       title
@@ -72,20 +85,31 @@ export async function assertAccessible(page) {
 export async function waitForListing(page, profile, timeout) {
   await page.waitForFunction(
     ({ selector, empty, ready }) => {
-      if (!document.body) return false;
+      if (!document.body) {
+        return false;
+      }
+
       const text = document.body.innerText;
+
       if (
         document.querySelector('input[type="password"]') ||
         /\/auth\/realms\//.test(location.href)
-      )
+      ) {
         return true;
-      if (document.querySelector(selector)) return true;
+      }
+
+      if (document.querySelector(selector)) {
+        return true;
+      }
+
       if (
         empty &&
         new RegExp(empty, "i").test(text) &&
         !/loading|carregando|hang on/i.test(text)
-      )
+      ) {
         return true;
+      }
+
       return Boolean(
         ready &&
         document.querySelector(ready) &&
@@ -120,6 +144,7 @@ export async function listingFingerprint(page, selector) {
 
 export async function advance(page, selector, links, previous, timeout) {
   const button = page.locator(selector).filter({ visible: true }).last();
+
   if (
     !(await button.isVisible()) ||
     !(await button.isEnabled()) ||

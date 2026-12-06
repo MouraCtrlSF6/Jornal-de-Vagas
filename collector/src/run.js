@@ -1,11 +1,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
-import { launchOptions } from "./runtime.js";
 import companies from "../empresas.json" with { type: "json" };
 import { registry, validateRegistry } from "./companies/index.js";
 import { CRITERIA, SEARCH_TERMS } from "./criteria.js";
 import { JobJournal } from "./job-journal.js";
+import { launchOptions } from "./runtime.js";
 
 export function createRunId(now = new Date()) {
   const date = new Intl.DateTimeFormat("en-CA", {
@@ -19,16 +19,22 @@ export function createRunId(now = new Date()) {
 
 export async function run(options = {}) {
   validateRegistry(companies);
+
   const selected = options.companyIds
     ? companies.filter((company) => options.companyIds.includes(company.id))
     : companies;
-  if (!selected.length || options.companyIds?.some((id) => !registry.has(id)))
+
+  if (!selected.length || options.companyIds?.some((id) => !registry.has(id))) {
     throw new Error("Empresa desconhecida");
+  }
+
   const runId = (options.validation ? "validation-" : "") + createRunId();
   const outputDirectory = path.resolve(options.outputDirectory || "pdfs");
   const reportDirectory = path.resolve(options.reportDirectory || "results");
   const reportPath = path.join(reportDirectory, `${runId}.json`);
+
   await mkdir(reportDirectory, { recursive: true });
+
   const report = {
     runId,
     mode: options.validation ? "validation" : "production",
@@ -39,28 +45,46 @@ export async function run(options = {}) {
     pdfsRequested: options.pdfs !== false,
     companies: []
   };
+
   const journal = new JobJournal(outputDirectory, runId);
+
   let browser;
+
   try {
     browser =
       options.browser ||
       (await chromium.launch(launchOptions(options.channel)));
+
     for (const company of selected) {
       const Portal = registry.get(company.id);
+
       const portal = new Portal(company, browser, options);
+
       console.log(
         `[${report.companies.length + 1}/${selected.length}] ${company.name}`
       );
+
       try {
         await portal.search(report.searchTerms);
+
         const sampledPortals = new Set();
+
         for (const job of portal.result.jobs) {
-          if (options.pdfs === false) continue;
-          if (options.validation && sampledPortals.has(job.portal)) continue;
+          if (options.pdfs === false) {
+            continue;
+          }
+
+          if (options.validation && sampledPortals.has(job.portal)) {
+            continue;
+          }
+
           sampledPortals.add(job.portal);
+
           job.document = await journal.generateJobDetailsFile(portal, job);
-          if (job.document.status === "incomplete")
+
+          if (job.document.status === "incomplete") {
             portal.fail("pdf", job.url, job.document.error);
+          }
         }
       } catch (error) {
         portal.fail("company", company.careers, error);
@@ -71,26 +95,39 @@ export async function run(options = {}) {
           portal.fail("close", company.careers, error);
         }
       }
+
       const result = portal.result;
+
       result.counts = {
         jobs: result.jobs.length,
         pdfs: result.jobs.filter((job) => job.document?.status === "completed")
           .length,
         errors: result.errors.length
       };
+
       report.companies.push(result);
-      if (result.status === "incomplete") report.status = "incomplete";
+
+      if (result.status === "incomplete") {
+        report.status = "incomplete";
+      }
+
       await writeFile(reportPath, JSON.stringify(report, null, 2) + "\n");
+
       console.log(
         `  ${result.status}: ${result.counts.jobs} vagas, ${result.counts.pdfs} PDFs, ${result.counts.errors} falhas`
       );
     }
   } catch (error) {
     report.status = "incomplete";
+
     report.error = error.message;
   } finally {
-    if (browser && !options.browser) await browser.close();
+    if (browser && !options.browser) {
+      await browser.close();
+    }
+
     report.finishedAt = new Date().toISOString();
+
     report.counts = {
       companies: report.companies.length,
       completed: report.companies.filter(
@@ -108,6 +145,7 @@ export async function run(options = {}) {
         0
       )
     };
+
     await writeFile(reportPath, JSON.stringify(report, null, 2) + "\n");
   }
   return { ...report, reportPath };
