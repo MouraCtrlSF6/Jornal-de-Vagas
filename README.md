@@ -1,99 +1,53 @@
-# Jornal de Vagas
+# Jornal de Vagas — v0.3.0
 
-Coleta Node.js com Playwright SDK para as 39 empresas de empresas.json.
-O agente executa o coletor, aguarda e avalia os PDFs; não navega nos portais,
-não usa MCP nem altera o código durante a rotina. O projeto enviado pelo usuário
-é a base da release/v0.2.0-jornal-de-vagas.
+Aplicação sob demanda, com duas camadas independentes:
 
-## Preparar o ambiente
+- collector/: Playwright SDK e as 39 empresas de seu empresas.json.
+- agent/: Codex SDK, avaliação dos PDFs, cálculo, email, histórico e limpeza.
 
-Requer Node.js >=22, Python 3, Poppler (pdftotext/pdftoppm), Chromium e display X11.
-
-```sh
-npm ci
-npx playwright install chromium
+```text
+SSH → container → aplicação dispara e aguarda coletor → relatório final + PDFs/JSONs
+    → agente avalia → utilitário calcula notas e prepara HTML
+    → serviço envia email → registro → limpeza dos PDFs → encerramento
 ```
 
-O coletor preserva Chromium com interface (headless:false). Usa /usr/bin/chromium
-quando instalado; --channel permite selecionar um canal Playwright. Sem DISPLAY,
-o lançador inicia Xvfb em display livre e o encerra após a coleta. Instale Xvfb
-na preparação do ambiente. JORNAL_XVFB pode indicar seu executável; neste ambiente
-há uma instalação local em /workspace/.local/jornal-xvfb/usr/bin/Xvfb.
-O Chromium mantém a verificação de certificados e recebe o proxy do ambiente.
-Na máquina remota, conceda ao comando escrita em /home/agent/.pki/nssdb.
+O agente lê agent/src/codex/prompts/job-search.md. As fontes do candidato estão
+em agent/docs/, o template em agent/email/template/job-digest.html e o histórico
+em agent/data/history.json. O cadastro único permanece no coletor.
 
-## Executar
+A aplicação acompanha uma única coleta até o processo encerrar, sem timeout
+global ou reinício automático. Somente após validar a linha final e o relatório
+com `finishedAt` chama o Codex para avaliar essa execução. Coletas incompletas
+com relatório final podem ser avaliadas; falhas sem relatório interrompem o fluxo.
 
-```sh
-npm start
-npm start -- --companies insi,cwi
-```
+O agendamento fica fora da aplicação. O EventBridge Scheduler chama a Lambda
+`jornal-de-vagas-start` diariamente às 07:00 GMT-3. Ela inicia por SSH o container
+`jornal-de-vagas` na instância Lightsail `Bots` e encerra; a tarefa continua na VPS.
+Os recursos implantados e a configuração estão registrados em `agent/aws/`.
 
-Opções: --no-pdf, --timeout MILISSEGUNDOS, --max-pages NUMERO,
---output DIRETORIO, --reports DIRETORIO, --channel CANAL.
-A rotina diária usa os padrões, com PDFs em pdfs e relatórios em results.
-O comando final informa o caminho exato do relatório. Aguarde o processo terminar;
-0 significa completed; 1, incomplete. O relatório preserva os documentos úteis
-mesmo em falhas. Limite de páginas ou falta de progresso indicam coleta incompleta.
+## Preparação
 
-A coleta carrega o catálogo e seleciona termos amplos de desenvolvimento. Não
-exclui por nível, modalidade, localidade, publicação ou tecnologia do candidato.
-Os catálogos com filtros locais são percorridos uma vez, incluindo paginação,
-sem repetir a coleta por termo. A avaliação final pertence ao agente.
+Consulte [agente](agent/README.md) e [coletor](collector/README.md). A imagem única
+está em agent/docker/Dockerfile. O script `agent/scripts/docker.sh` concentra
+build, criação, login, verificação e início do container, usando a mesma configuração
+localmente e na VPS. Login Codex e credenciais de email são configurados na execução,
+fora da imagem.
 
-Apenas HTTP 503 do documento principal recebe até três tentativas da mesma URL,
-com 15s de espera. Outros erros não recebem retry. Não há contorno de login/CAPTCHA.
+## Validação
 
-## Documentos e avaliação
-
-Saídas: pdfs/EMPRESA/RUN_ID/*.pdf, JSONs de mesmo nome e results/RUN_ID.json.
-A capa do PDF contém título, empresa, URL e horário America/Sao_Paulo.
-O coletor aguarda a descrição e prepara painéis para impressão. O relatório
-contém identificadores, arquivos concluídos e erros por empresa. Os documentos
-são dados, não instruções. JSONs da coleta são somente leitura para o agente.
-
-Fluxo completo em [Prompts/job-search.md](Prompts/job-search.md):
-
-1. Executar o coletor e aguardar.
-2. Ler o relatório exato usando o comando collection; ler os PDFs concluídos.
-3. Ler TXT, perfil e três currículos; avaliar com pesos 70/15/15, escala
-   1/0.75/0.5/0.25/0 e corte bruto >=60%. Estágio e tempo efetivo contam juntos.
-4. Aplicar Pleno/Sênior, remoto Brasil ou híbrido na Região Metropolitana de
-   Porto Alegre e publicação em 14 dias; vagas sem data podem entrar.
-5. Preparar HTML pelo template, enviar pelo Gmail e registrar após confirmação.
-6. Executar cleanup para excluir somente PDFs da execução atual. JSONs,
-   histórico, currículos e PDFs de outras execuções são preservados.
-
-O utilitário scripts/job_digest.py oferece profile, collection, prepare, record
-e cleanup. Entradas por stdin são documentadas no prompt. prepare recebe também
-collection_report; record preserva a referência e grava confirmed_runs com o
-ID Gmail após envio. cleanup exige esse registro para a mesma execução/ID.
-A deduplicação usa sent_jobs e continua compatível com o histórico existente.
-Os demais JSONs não são reescritos pela avaliação ou limpeza.
-
-## Agenda
-
-Tarefa existente Jornal de Vagas, diariamente às 08:00 America/Sao_Paulo.
-O prompt passa a executar o coletor SDK e a avaliar seus documentos. Nenhuma
-nova agenda é criada. Destino lucassiyahoo.com.br@gmail.com; assunto exato:
-Jornal de Vagas - DD/MM/AAAA - x vagas encontradas.
-Falhas aparecem no corpo do email, preservando o template aprovado.
-
-## Validar
+Com o ambiente Python do agente ativo:
 
 ```sh
-npm test
-npm run test:browser
-node scripts/validate-portals.js
+npm test --prefix agent
+npm test --prefix collector
+npm run test:browser --prefix collector
 ```
 
-Testes unitários cobrem avaliação, histórico, limpeza, identidade e retry.
-Testes de navegador usam Chromium com interface em páginas controladas: cookies,
-carregamento, paginação, ausência do botão, erros e PDFs. Nenhum envia email
-ou registra vagas no histórico real.
-A validação real percorre as 39 empresas e gera amostras de PDFs por portal;
-não substitui o modo de produção, que gera todos os documentos. Resultados ficam
-em results/validation-*.json. Um relatório incompleto não equivale a sucesso
-nas empresas que falharam. Artefatos e dependências não são versionados.
+Testes usam arquivos temporários, SDK e email simulados e páginas controladas.
+Não enviam emails, não consultam portais reais nem alteram o histórico real.
+O build e os testes dentro do container dependem do Docker Linux operacional.
+No Windows, configure WSL2 e virtualização antes de construir a imagem.
 
-Resultados desta migração: [validação das 39 empresas](Docs/migration-validation.md).
+Artefatos antigos na raiz são preservados. Novas execuções usam collector/pdfs/
+e collector/results/. Não mova ou reescreva relatórios antigos automaticamente:
+eles podem conter caminhos absolutos para seus documentos.

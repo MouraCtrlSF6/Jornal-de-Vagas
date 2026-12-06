@@ -1,0 +1,18 @@
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.cache
+**/.codex
+**/auth.json
+**/.env
+**/.env.*
+**/pdfs
+**/results
+**/test-results
+**/playwright-report
+agent/data
+tmp
+Docs
+Job Search.zip
+.runtime/

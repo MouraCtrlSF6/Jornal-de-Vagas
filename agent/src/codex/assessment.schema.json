@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JobAssessmentResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "delivery", "error"],
+  "properties": {
+    "status": { "type": "string", "enum": ["prepared", "failed"] },
+    "delivery": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["collection_report", "to", "subject", "html", "started_at", "jobs"],
+          "properties": {
+            "collection_report": { "type": "string", "minLength": 1 },
+            "to": { "type": "string", "enum": ["lucassiyahoo.com.br@gmail.com"] },
+            "subject": { "type": "string", "minLength": 1 },
+            "html": { "type": "string", "minLength": 1 },
+            "started_at": { "type": "string", "minLength": 1 },
+            "jobs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["company_id", "job_id", "url", "title"],
+                "properties": {
+                  "company_id": { "type": "string" },
+                  "job_id": { "type": ["string", "null"] },
+                  "url": { "type": "string" },
+                  "title": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "error": { "type": ["string", "null"] }
+  }
+}

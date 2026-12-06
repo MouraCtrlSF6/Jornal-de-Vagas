@@ -1,0 +1,20 @@
+{
+  "name": "jornal-de-vagas-collector",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/collect.mjs",
+    "test": "node --test tests/unit/*.test.js",
+    "test:browser": "node scripts/test_browser.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

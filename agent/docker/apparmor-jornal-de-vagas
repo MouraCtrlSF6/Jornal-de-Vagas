@@ -1,0 +1,7 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+# Usado somente pelos containers que selecionam este perfil explicitamente.
+profile jornal-de-vagas flags=(unconfined) {
+  userns,
+}
