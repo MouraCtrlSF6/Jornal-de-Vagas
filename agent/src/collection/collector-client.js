@@ -13,7 +13,10 @@ const spawnCollectorProcess = (projectRoot, spawnProcess) => {
 
 const runCollection = async (projectRoot, dependencies) => {
   return new Promise((resolve, reject) => {
-    const child = spawnCollectorProcess(projectRoot, dependencies.spawnProcess ?? spawn);
+    const child = spawnCollectorProcess(
+      projectRoot,
+      dependencies.spawnProcess ?? spawn
+    );
 
     const stdout = dependencies.stdout ?? process.stdout;
     const stderr = dependencies.stderr ?? process.stderr;
@@ -48,9 +51,10 @@ const runCollection = async (projectRoot, dependencies) => {
 };
 
 export async function orchestrateCollection(projectRoot, dependencies = {}) {
-  const { code, signal, lastLine } = await runCollection(projectRoot, dependencies);
-
-  console.log("[INFO]: Coletor finalizou a coleta.\n");
+  const { code, signal, lastLine } = await runCollection(
+    projectRoot,
+    dependencies
+  );
 
   if (signal || (code !== 0 && code !== 1)) {
     throw new Error(

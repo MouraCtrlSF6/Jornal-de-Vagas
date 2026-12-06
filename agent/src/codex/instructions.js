@@ -7,10 +7,12 @@ export async function loadInstructions(collectionReport) {
       "O caminho do relatório final da coleta precisa ser informado."
     );
   }
+
   const instructions = await readFile(
     new URL("./prompts/job-search.md", import.meta.url),
     "utf8"
   );
+
   return [
     "Você executará a etapa do agente no Jornal de Vagas.",
     `A raiz do projeto nesta execução é ${JSON.stringify(PathResolver.projectRoot())}. Resolva os caminhos relativos a essa raiz.`,

@@ -4,18 +4,14 @@ import { orchestrateCollection } from "./collection/collector-client.js";
 import { cleanupPdfs, recordDelivery } from "./digest/digest-client.js";
 import { sendEmail } from "./email/email-service.js";
 
-export async function runJournal(config, dependencies = {}) {
-  const agent = dependencies.agent ?? new Agent();
-  const collect = dependencies.runCollection ?? orchestrateCollection;
-  const send = dependencies.sendEmail ?? sendEmail;
-  const record = dependencies.recordDelivery ?? recordDelivery;
-  const cleanup = dependencies.cleanupPdfs ?? cleanupPdfs;
+export async function runJournal(config) {
+  const agent = new Agent();
 
   console.log("[INFO]: Iniciando o coletor.\n");
 
-  const collectionReport = await collect(config.projectRoot);
+  const collectionReport = await orchestrateCollection(config.projectRoot);
 
-  console.log("[INFO]: O coletor finalizou o trabalho.\n");
+  console.log("[INFO]: Coletor finalizou a coleta.\n");
 
   console.log("[INFO]: Iniciando o agente.\n");
 
@@ -40,7 +36,7 @@ export async function runJournal(config, dependencies = {}) {
 
   console.log("[INFO]: Enviando email.\n");
 
-  const receipt = await send({
+  const receipt = await sendEmail({
     ...config.email,
     to: delivery.to,
     subject: delivery.subject,
@@ -59,7 +55,7 @@ export async function runJournal(config, dependencies = {}) {
 
   const sentAt = new Date().toISOString();
 
-  await record({
+  await recordDelivery({
     projectRoot: config.projectRoot,
     delivery,
     messageId,
@@ -68,7 +64,7 @@ export async function runJournal(config, dependencies = {}) {
 
   console.log("[INFO]: Iniciando limpeza dos PDFs.\n");
 
-  await cleanup({
+  await cleanupPdfs({
     projectRoot: config.projectRoot,
     collectionReport: delivery.collection_report,
     messageId

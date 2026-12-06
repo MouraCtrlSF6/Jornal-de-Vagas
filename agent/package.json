@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node src/main.js",
-    "test": "python -m unittest discover -s tests -v && node --test tests/*.test.js",
+    "test": "python -m unittest discover -s tests -v && node --experimental-test-module-mocks --test tests/*.test.js",
     "cleanup": "python src/digest/job_digest.py cleanup"
   },
   "dependencies": {
