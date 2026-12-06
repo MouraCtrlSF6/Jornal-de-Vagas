@@ -10,6 +10,7 @@ from datetime import datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from html import escape
+from http import HTTPStatus
 from pathlib import Path
 from string import Template
 from urllib.parse import urlsplit
@@ -132,12 +133,14 @@ def published_in_window(value, started_at):
 
 
 def eligible(job, started_at):
-    if not job["details_read"] or job["level"] not in {"pleno", "senior"}:
+    if not job["details_read"] or job["level"] not in {"pleno", "senior", "unknown"}:
         return False
 
     modality = job["modality"]
 
-    location_ok = ((modality == "remote" and job.get("remote_from_brazil") is True)
+    remote_from_brazil = job.get("remote_from_brazil")
+    location_ok = (modality == "unknown"
+                   or (modality == "remote" and (remote_from_brazil is True or remote_from_brazil is None))
                    or (modality == "hybrid" and job.get("in_porto_alegre_metro") is True))
 
     if not location_ok or not published_in_window(job.get("published_at"), started_at):
@@ -169,7 +172,7 @@ def select_jobs(run, history, companies):
     return selected
 
 
-def e(value):
+def escapeQuote(value):
     return escape(str(value), quote=True)
 
 
@@ -179,57 +182,164 @@ def safe_url(url):
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         raise ValueError("Link de vaga deve ser HTTP(S)")
 
-    return e(url)
+    return escapeQuote(url)
+
+
+REGION_GROUPS = {
+    "Americanas Grande Porte": "América do Norte",
+    "Consultorias Americanas": "América do Norte",
+    "Europeias": "EMEA",
+    "Consultorias Europeias": "EMEA",
+    "Brasileiras": "Brasileiras",
+}
+REGION_COLORS = {"América do Norte": "#854545", "EMEA": "#304f69", "Brasileiras": "#285e39"}
+LEVELS = {"senior": ("Sênior", 0), "pleno": ("Pleno", 1), "unknown": ("⚠️ Nível não informado", 2)}
+MODALITIES = {"remote": "Remota", "hybrid": "Híbrido"}
+COLUMNS = (("Empresa", 14), ("Vaga", 25), ("Nível", 12), ("Modalidade", 16),
+           ("Publicação", 15), ("Compatibilidade", 18))
+STYLING = {
+    "cell": "padding:10px 5px;border:1px solid #d8e4d7;text-align:center;vertical-align:middle;",
+    "header": "background:#deebd7;color:#203d2a;",
+    "link": "color:#24683b;text-decoration:underline;",
+    "badge": "display:inline-block;border-radius:14px;padding:3px 8px;",
+    "known_mode": "#e6efdd",
+    "unknown_mode": "#efece6",
+    "score_high": "#216638",
+    "score_medium": "#82630c",
+    "score_low": "#984a23",
+    "notice": "margin-top:28px;padding:18px;border:1px solid #d9b66d;border-radius:8px;background:#fffaf0;",
+}
+
+
+def grouped_jobs(jobs, companies):
+    by_id = {company["id"]: company for company in companies}
+    groups = {region: [] for region in REGION_COLORS}
+    for job in jobs:
+        company = by_id[job["company_id"]]
+        region = REGION_GROUPS[company["region_group"]]
+        groups[region].append((company["name"], job))
+    for rows in groups.values():
+        rows.sort(key=lambda row: (row[0].casefold(), LEVELS[row[1]["level"]][1]))
+    return groups
+
+
+def publication_html(job):
+    value = job.get("published_at")
+    if not value:
+        return "Data não informada"
+    published = datetime.fromisoformat(value) if len(value) == 10 else local_time(value)
+    label = published.strftime("%d/%m/%Y")
+    if job.get("publication_url"):
+        return f'<a style="{STYLING["link"]}" href="{safe_url(job["publication_url"])}">{label}</a>'
+    return label
+
+
+def score_html(raw):
+    score = (Decimal(raw.numerator) / Decimal(raw.denominator)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    color = STYLING["score_low"]
+    if score >= 85:
+        color = STYLING["score_high"]
+    elif score >= 75:
+        color = STYLING["score_medium"]
+    label = str(score).replace(".", ",")
+    return f'<strong style="font-size:17px;color:{color}">{label}%</strong>'
+
+
+def job_row(company_name, job):
+    modality = MODALITIES.get(job["modality"], "⚠️ Modalidade não informada")
+    background = STYLING["known_mode"] if job["modality"] in MODALITIES else STYLING["unknown_mode"]
+    values = (
+        escapeQuote(company_name),
+        f'<strong>{escapeQuote(job["title"])}</strong><br>'
+        f'<a style="{STYLING["link"]}" href="{safe_url(job["url"])}">Ver vaga ↗</a>',
+        LEVELS[job["level"]][0],
+        f'<span style="{STYLING["badge"]}background:{background}">{modality}</span>',
+        publication_html(job),
+        score_html(compatibility(job["groups"])),
+    )
+    cells = "".join(f'<td style="{STYLING["cell"]}">{value}</td>' for value in values)
+    return f"<tr>{cells}</tr>"
+
+
+def regional_table(region, rows):
+    count = len(rows)
+    label = f'{region}: {count} {"vaga" if count == 1 else "vagas"}'
+    headers = "".join(
+        f'<th scope="col" width="{width}%" style="{STYLING["cell"]}{STYLING["header"]}">{name}</th>'
+        for name, width in COLUMNS
+    )
+    body = "".join(job_row(company, job) for company, job in rows)
+    return (
+        f'<h2 style="margin:24px 0 8px;text-align:left;font-size:19px;color:{REGION_COLORS[region]}">{label}</h2>'
+        '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:14px">'
+        f'<thead><tr>{headers}</tr></thead><tbody>{body}</tbody></table>'
+    )
 
 
 def render_tables(jobs, companies):
-    cell = 'style="padding:10px;border:1px solid #e2e8f0;text-align:left;vertical-align:top;font-size:13px;line-height:1.5;"'
+    return "\n".join(regional_table(region, rows) for region, rows in grouped_jobs(jobs, companies).items() if rows)
 
-    tables = []
 
-    for region in dict.fromkeys(c["region_group"] for c in companies):
-        region_companies = [c for c in companies if c["region_group"] == region]
+def get_failures(companies_by_id, coverage):
+    return [(companies_by_id[cid]["name"], entry["reason"]) for cid, entry in coverage.items() if entry["status"] == "failed"]
 
-        rows = []
 
-        for company in region_companies:
-            for job in jobs:
-                if job["company_id"] != company["id"]:
-                    continue
+FAILURE_MESSAGES = {
+    "login_required": "O portal exige autenticação.",
+    "blocked": "O portal bloqueou o acesso ou solicitou uma verificação.",
+    "invalid_page": "O portal exibiu uma página de erro.",
+    "invalid_description": "A descrição da vaga estava indisponível.",
+    "pagination_stalled": "O portal repetiu a página de resultados.",
+    "PDF vazio ou inválido": "O documento da vaga estava vazio ou inválido.",
+    "Empresa não consultada": "A empresa não foi consultada nesta execução.",
+}
 
-                raw = compatibility(job["groups"])
 
-                score = (Decimal(raw.numerator) / Decimal(raw.denominator)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+def friendly_reason(reason):
+    http = re.search(r"\bHTTP\s+(\d{3})\b", reason, re.I)
+    if http:
+        code = int(http[1])
+        try:
+            description = HTTPStatus(code).phrase
+        except ValueError:
+            description = "Resposta do portal sem descrição disponível"
+        return f"{code} - {description}."
+    timeout = re.search(r"\btimeout\s+(\d+)\s*ms\b", reason, re.I)
+    if timeout:
+        seconds = format(Decimal(timeout[1]) / 1000, "f").replace(".", ",")
+        unit = "segundo" if seconds == "1" else "segundos"
+        return f"Timeout de {seconds} {unit} excedido durante a consulta."
+    limit = re.search(r"limite de (\d+) páginas", reason, re.I)
+    if limit:
+        return f"Limite de {limit[1]} páginas atingido."
+    for marker, message in FAILURE_MESSAGES.items():
+        if marker.casefold() in reason.casefold():
+            return message
+    return "Não foi possível concluir a consulta."
 
-                analysis = []
 
-                for group in WEIGHTS:
-                    for item in job["groups"].get(group, []):
-                        evidence = "; ".join(item["evidence"])
+def failure_notice(failures, company_count):
+    if not failures:
+        return ""
+    details = []
+    for name, reason in failures:
+        # O adaptador de coleta separa os erros de cada empresa com ponto e vírgula.
+        messages = [friendly_reason(part) for part in reason.split(";") if part.strip()]
+        lines = "".join(f'<div style="padding-left:18px">{escapeQuote(message)}</div>'
+                        for message in dict.fromkeys(messages or [friendly_reason("")]))
+        details.append(f'<div style="margin-top:10px"><em>{escapeQuote(name)}:</em>{lines}</div>')
+    count = len(failures)
+    summary = f"{count} de {company_count} empresas com falha na consulta." if company_count != 1 else "1 empresa com falha na consulta."
+    return (f'<div style="{STYLING["notice"]}"><h2 style="margin:0;text-align:center;font-size:20px;color:#725419">'
+            f'Consulta incompleta</h2><p style="margin:6px 0;text-align:center">{summary}</p>{"".join(details)}</div>')
 
-                        flag = " — Incompatibilidade" if item.get("incompatible") else ""
 
-                        analysis.append(f'<li>{e(item["requirement"])}: {e(item["score"])}{flag}. '
-                                        f'{e(item["justification"])} Evidência: {e(evidence) or "sem evidência"}.</li>')
-
-                publication = e(job["published_at"]) if job.get("published_at") else "Data não informada"
-
-                if job.get("published_at") and job.get("publication_url"):
-                    publication = f'<a href="{safe_url(job["publication_url"])}">{publication}</a>'
-
-                mode = "Remota" if job["modality"] == "remote" else "Híbrida"
-
-                values = [e(company["name"]),
-                          f'<a href="{safe_url(job["url"])}">{e(job["title"])}</a><br>{e(job["level"])} — {mode}<br>{e(job["location"])}',
-                          f"{score}%", publication, '<ul style="padding-left:18px;margin:0;">' + ''.join(analysis) + '</ul>']
-
-                rows.append('<tr>' + ''.join(f'<td {cell}>{value}</td>' for value in values) + '</tr>')
-        if rows:
-            headers = ''.join(f'<th {cell}>{label}</th>' for label in ("Empresa", "Vaga", "Compatibilidade", "Publicação", "Análise"))
-
-            tables.append(f'<h3>{e(region)}</h3><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
-
-    return '\n'.join(tables)
+def compose_email(date, jobs, companies, failures):
+    count = len(jobs)
+    summary = "1 vaga encontrada" if count == 1 else f"{count} vagas encontradas"
+    tables = render_tables(jobs, companies) if jobs else "<p>Nenhuma vaga nova para incluir neste envio.</p>"
+    template = Template((ROOT / "agent/email/template/job-digest.html").read_text(encoding="utf-8"))
+    return template.substitute(date=date, summary=summary, tables=tables, notice=failure_notice(failures, len(companies)))
 
 
 def prepare(run, history, companies):
@@ -239,19 +349,11 @@ def prepare(run, history, companies):
         raise ValueError("Registrar a cobertura de todas as empresas")
     if any(entry["status"] not in {"complete", "failed"} for entry in coverage.values()):
         raise ValueError("Cobertura deve ser complete ou failed")
+
     jobs = select_jobs(run, history, companies)
     date = local_time(run["started_at"]).strftime("%d/%m/%Y")
     subject = f"Jornal de Vagas - {date} - {len(jobs)} vagas encontradas"
-    failures = [(companies_by_id[cid]["name"], entry["reason"]) for cid, entry in coverage.items() if entry["status"] == "failed"]
-    notice = ""
-    if failures:
-        reasons = '; '.join(f"{name}: {reason}" for name, reason in failures)
-        notice = f'<p style="padding:12px;background:#fff7ed;color:#9a3412;"><strong>Consulta incompleta: {len(failures)} de {len(companies)} empresas com falha.</strong><br>{e(reasons)}</p>'
-    introduction = f'<p>{len(jobs)} vagas novas atendem aos critérios.</p>' if jobs else '<p>Nenhuma vaga nova para incluir neste envio.</p>'
-    template = Template((ROOT / "agent/email/template/job-digest.html").read_text(encoding="utf-8"))
-    html = template.substitute(title=e(f"Jornal de Vagas — {date}"), notice=notice,
-                               heading="Vagas encontradas", introduction=introduction,
-                               tables=render_tables(jobs, companies))
+    html = compose_email(date, jobs, companies, get_failures(companies_by_id, coverage))
     return {**({"collection_report": run["collection_report"]} if run.get("collection_report") else {}),
             "to": RECIPIENT, "subject": subject, "html": html, "started_at": run["started_at"],
             "jobs": [{k: j.get(k) for k in ("company_id", "job_id", "url", "title")} for j in jobs]}

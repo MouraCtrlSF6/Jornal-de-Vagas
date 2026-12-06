@@ -15,7 +15,7 @@ Este perfil é complementar. Releia experiencia-tecnologias.txt a cada avaliaç�
 - Referência principal: ../Docs/Resumes/Resume.pdf (consultada nesta implementação).
 - Referência complementar: ../Docs/Resumes/Currículo.pdf (consultar para conflitos, sem sobrescrever originais).
 - Referência adicional: ../Docs/Resumes/Resume_Coders.pdf. Não substituir trechos completos dos outros currículos por passagens truncadas nesta versão.
-- Correções explícitas deste chat: remoto elegível do Brasil; híbrido na Região Metropolitana de Porto Alegre; presencial excluído; frontend/backend/full stack Pleno e Sênior.
+- Buscar vagas frontend, backend ou full stack de nível pleno, sênior ou não informado. Aceitar modalidade não informada e vagas remotas que permitam atuação do Brasil ou omitam os países aceitos. Para híbridas, exigir localização confirmada na Região Metropolitana de Porto Alegre. Excluir presenciais.
 
 ## Evidências
 

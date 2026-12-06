@@ -61,9 +61,14 @@ trabalhos de desenvolvimento explicitamente solicitados, fora da rotina diária.
 
 ## Seleção e avaliação
 
-- Desenvolvimento frontend, backend ou full stack; nível Pleno ou Sênior.
-- Remoto com atuação possível do Brasil ou híbrido na Região Metropolitana de
-  Porto Alegre. Fundamente a classificação no conteúdo da vaga.
+- Desenvolvimento frontend, backend ou full stack. Aceite nível pleno, sênior
+  ou desconhecido. Use unknown quando o anúncio for omisso ou inconclusivo.
+  Classifique um nível explicitamente fora do escopo (por exemplo, júnior) como other.
+- Aceite modalidade desconhecida (unknown). Para vagas remotas, aceite atuação
+  do Brasil ou países não informados. Exclua remotas com restrição explícita
+  que impeça trabalhar do Brasil. Para híbridas, exija confirmação de localização
+  na Região Metropolitana de Porto Alegre. Exclua presenciais.
+  Fundamente cada classificação no conteúdo da vaga.
 - Publicação nos últimos 14 dias contados do início. Quando houver somente
   data, compare dias do calendário local incluindo limites. Atualização não é
   publicação. Sem data pode entrar: apresente "Data não informada".
@@ -137,8 +142,12 @@ Passe por stdin a `python agent/src/digest/job_digest.py prepare` um objeto nest
 ```
 
 O exemplo é ilustrativo. coverage contém TODOS os IDs cadastrados com status
-complete/failed. level: pleno/senior ou unknown; modality: remote/hybrid/onsite
-ou unknown. job_id é null quando ausente. published_at é data ISO, data/hora ISO
+complete/failed. level aceita pleno, senior, unknown ou other. modality aceita
+remote, hybrid, onsite ou unknown. Para vagas remotas, remote_from_brazil é true
+quando o anúncio permite atuação do Brasil, false quando uma restrição explícita
+a impede e null quando os países aceitos não são informados. Para vagas híbridas,
+in_porto_alegre_metro só é true com localização confirmada na região.
+job_id é null quando ausente. published_at é data ISO, data/hora ISO
 com fuso ou null. location contém a localização real. Cada item tem requirement,
 score, evidence (lista), justification e incompatible (booleano).
 
@@ -152,8 +161,13 @@ A avaliação e o HTML podem ser preparados em memória; não altere os JSONs da
 O destinatário exclusivo é lucassiyahoo.com.br@gmail.com. O assunto é
 Jornal de Vagas - DD/MM/AAAA - x vagas encontradas.
 O utilitário usa agent/email/template/job-digest.html e os grupos region_group
-em collector/empresas.json. Inclui cargo, nível, modalidade/localização,
-publicação, nota, evidências, lacunas e incompatibilidades, com links aos detalhes.
+em collector/empresas.json. Apresenta empresa, cargo com link, nível, modalidade,
+publicação e compatibilidade. Agrupa por América do Norte, EMEA e Brasileiras.
+Dentro de cada região, ordena por empresa e depois por nível (Sênior, Pleno,
+nível não informado), preservando a ordem de entrada nos empates.
+O email indica cada campo desconhecido com “⚠️ Nível não informado” ou
+“⚠️ Modalidade não informada”. Vagas remotas aparecem como “Remota” mesmo
+quando o anúncio omite os países aceitos.
 Sem novidades, prepara 0 vagas com mensagem curta. Falhas aparecem no corpo sem
 alegar ausência de oportunidades nas empresas que falharam.
 
