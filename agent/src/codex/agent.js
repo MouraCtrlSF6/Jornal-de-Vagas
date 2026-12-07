@@ -12,7 +12,10 @@ export class Agent {
       codex ??
       new Codex({
         apiKey,
-        codexPathOverride: PathResolver.codexPath()
+        codexPathOverride: PathResolver.codexPath(),
+        config: {
+          forced_login_method: "api"
+        }
       });
   }
 
