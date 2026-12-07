@@ -7,12 +7,15 @@ import { PathResolver } from "./utils/path-resolver.js";
 export class Agent {
   #_codex;
 
-  constructor({ codex } = {}) {
+  constructor({ codex, apiKey }) {
     this.#_codex =
       codex ??
       new Codex({
+        apiKey,
         codexPathOverride: PathResolver.codexPath(),
-        config: { forced_login_method: "chatgpt" }
+        config: {
+          forced_login_method: "api"
+        }
       });
   }
 

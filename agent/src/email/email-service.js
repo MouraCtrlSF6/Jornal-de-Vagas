@@ -1,8 +1,8 @@
 import { Resend } from "resend";
 
 export async function sendEmail(
-  { apiKey, from, to, subject, html },
-  client = new Resend(apiKey)
+  { resendApiKey, from, to, subject, html },
+  client = new Resend(resendApiKey)
 ) {
   const { data, error } = await client.emails.send({
     from,
