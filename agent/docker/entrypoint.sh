@@ -2,7 +2,7 @@
 set -eu
 
 REPOSITORY=git@github.com:MouraCtrlSF6/Jornal-de-Vagas.git
-BRANCH=master
+BRANCH=${JORNAL_BRANCH:-master}
 
 PROJECT=/workspace/Jornal-de-Vagas
 RUNTIME=/workspace/.runtime

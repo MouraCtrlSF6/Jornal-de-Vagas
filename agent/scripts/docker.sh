@@ -57,6 +57,7 @@ container() {
     --mount "type=bind,src=$KNOWN_HOSTS,dst=/run/secrets/known_hosts,readonly" \
     --env JORNAL_SSH_KEY=/run/secrets/deploy_key \
     --env JORNAL_KNOWN_HOSTS=/run/secrets/known_hosts \
+    --env "JORNAL_BRANCH=${JORNAL_BRANCH:-master}" \
     "$@"
 }
 
