@@ -1,37 +1,50 @@
 FROM node:22.23.5-bookworm-slim
 
 ENV DEBIAN_FRONTEND=noninteractive \
-    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+    PLAYWRIGHT_BROWSERS_PATH=/workspace/.runtime/ms-playwright \
     CODEX_HOME=/home/node/.codex \
     TZ=America/Sao_Paulo \
     PYTHONUTF8=1 \
     XDG_CONFIG_HOME=/workspace/Jornal-de-Vagas/.runtime/config \
     XDG_CACHE_HOME=/workspace/Jornal-de-Vagas/.runtime/cache
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-      python3 python-is-python3 python3-pypdf poppler-utils xvfb \
-      ca-certificates tzdata libnss3-tools bubblewrap \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+      python3 \
+      python-is-python3 \
+      python3-pypdf \
+      poppler-utils \
+      xvfb \
+      ca-certificates \
+      tzdata \
+      libnss3-tools \
+      bubblewrap \
+      git \
+      openssh-client \
     && chmod u+s /usr/bin/bwrap \
     && rm -rf /var/lib/apt/lists/*
 
-RUN npm install --global @openai/codex@0.173.0
+RUN npm install --global @openai/codex@0.173.0 \
+    && npm cache clean --force
 
-WORKDIR /workspace/Jornal-de-Vagas
-COPY collector/package*.json ./collector/
-COPY agent/package*.json ./agent/
-RUN npm ci --prefix collector && npm ci --prefix agent \
-    && cd collector && npx playwright install --with-deps chromium
+RUN mkdir -p \
+    /workspace \
+    /var/lib/jornal-de-vagas \
+    /home/node/.codex \
+    /home/node/.pki/nssdb \
+    /home/node/.ssh \
+&& chown -R node:node \
+    /workspace \
+    /var/lib/jornal-de-vagas \
+    /home/node/.codex \
+    /home/node/.pki \
+    /home/node/.ssh \
+&& chmod 700 /home/node/.ssh
 
-COPY --chown=node:node collector/ ./collector/
-COPY --chown=node:node agent/ ./agent/
-COPY --chown=node:node AGENTS.md ./AGENTS.md
-RUN mkdir -p agent/data collector/pdfs collector/results /home/node/.codex /home/node/.pki/nssdb \
-    && chown -R node:node /workspace /home/node/.codex /home/node/.pki \
-    && chmod +x agent/docker/entrypoint.sh agent/scripts/docker.sh
+COPY --chmod=755 entrypoint.sh /usr/local/bin/entrypoint.sh
 
-RUN mkdir -p .runtime/config .runtime/cache \
-    && chown -R node:node .runtime
+WORKDIR /workspace
 
-USER node
-ENTRYPOINT ["/workspace/Jornal-de-Vagas/agent/docker/entrypoint.sh"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+
 CMD ["node", "agent/src/main.js"]
