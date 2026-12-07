@@ -22,8 +22,11 @@ export function loadConfig() {
 
   return {
     projectRoot: PathResolver.projectRoot(),
+    agent: {
+      openAiApiKey: required("OPENAI_API_KEY")
+    },
     email: {
-      apiKey: required("RESEND_API_KEY"),
+      resendApiKey: required("RESEND_API_KEY"),
       from: required("EMAIL_FROM"),
       to: "lucassiyahoo.com.br@gmail.com"
     }

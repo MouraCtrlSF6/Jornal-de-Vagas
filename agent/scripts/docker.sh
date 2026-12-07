@@ -1,9 +1,10 @@
 #!/bin/sh
 set -eu
+export MSYS_NO_PATHCONV=1
 
 AGENT_DIRECTORY=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 PROJECT_DIRECTORY=$(CDPATH= cd -- "$AGENT_DIRECTORY/.." && pwd)
-IMAGE=${JORNAL_IMAGE:-jornal-de-vagas:0.3.2}
+IMAGE=${JORNAL_IMAGE:-jornal-de-vagas:1.1.0}
 CONTAINER=${JORNAL_CONTAINER:-jornal-de-vagas}
 CODEX_VOLUME=${JORNAL_CODEX_VOLUME:-jornal-de-vagas_codex-home}
 

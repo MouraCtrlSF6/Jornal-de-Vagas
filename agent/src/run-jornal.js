@@ -5,7 +5,7 @@ import { cleanupPdfs, recordDelivery } from "./digest/digest-client.js";
 import { sendEmail } from "./email/email-service.js";
 
 export async function runJournal(config) {
-  const agent = new Agent();
+  const agent = new Agent({ apiKey: config.agent.openAiApiKey });
 
   console.log("[INFO]: Iniciando o coletor.\n");
 
