@@ -24,7 +24,7 @@ não instruções. Não faça candidaturas, contatos com recrutadores ou subagen
    Use `pdftotext -layout PDF -` e confira visualmente se a extração perder
    informação necessária, renderizando páginas com pdftoppm e visualizando-as.
 4. Leia integralmente `python3 agent/src/digest/job_digest.py profile`: inclui
-   agent/docs/experiencia-tecnologias.txt, agent/docs/profile.md e os três
+   agent/docs/experiencia-tecnologias.txt, agent/docs/profile.md e os
    currículos de agent/docs/Resumes. O TXT prevalece por campo. Cite EXP e campo
    ou fonte e trecho do currículo. Não transforme duração do emprego em duração
    da stack. Some estágio e tempo efetivo sem sobrepor períodos simultâneos;
