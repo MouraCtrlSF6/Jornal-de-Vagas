@@ -28,10 +28,8 @@ Data da sua última revisão:
 Observações gerais sobre experiência:
 
 FONTES DO MAPEAMENTO
-- Resume/Docs/Resume.pdf
-- Resume/Docs/Currículo.pdf
-- Resume/Docs/Resume_Coders.pdf
-- Job Search/profile.md
+- docs/Resumes
+- docs/profile.md
 Foram mantidas apenas tecnologias/práticas identificadas nesses materiais. Nenhum serviço específico de AWS/Azure ou framework adicional foi presumido.
 
 

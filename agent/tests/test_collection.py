@@ -1,12 +1,14 @@
 import io
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src' / 'digest'))
 import job_digest
+
 
 class CollectionTests(unittest.TestCase):
     def setUp(self):
@@ -51,7 +53,7 @@ class CollectionTests(unittest.TestCase):
         with self.assertRaises(ValueError): job_digest.collection(self.report_path)
 
     def test_cleanup_only_current_pdfs_and_preserves_every_json(self):
-        resume = self.root / 'agent/docs/Resumes/resume.pdf'
+        resume = self.root / 'agent/docs/Resumes/Lucas Moura da Silva - Software Engineer.pdf'
         resume.parent.mkdir(parents=True)
         resume.write_bytes(b'%PDF-resume')
         before = {p: p.read_bytes() for p in [self.metadata, self.report_path, resume]}
